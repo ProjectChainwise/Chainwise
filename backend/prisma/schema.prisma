@@ -1,0 +1,210 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String   @id @default(uuid())
+  email         String   @unique
+  passwordHash  String
+  name          String
+  role          String   @default("OWNER")
+  isActive      Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  orgId         String?
+  org           Organization? @relation(fields: [orgId], references: [id])
+  refreshTokens RefreshToken[]
+  auditReports  AuditReport[]
+}
+
+model RefreshToken {
+  id        String   @id @default(uuid())
+  token     String   @unique
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+}
+
+model Organization {
+  id          String   @id @default(uuid())
+  name        String
+  gstin       String?
+  industry    String?
+  annualGmv   Float?
+  plan        String   @default("FREE")
+  planExpiry  DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  users       User[]
+  vendors     Vendor[]
+  skus        SKU[]
+  inventories Inventory[]
+  shipments   Shipment[]
+  auditReports AuditReport[]
+  costReports  CostReport[]
+  subscriptions Subscription[]
+  leads        Lead[]
+}
+
+model Lead {
+  id        String   @id @default(uuid())
+  name      String
+  email     String
+  phone     String
+  brand     String
+  revenue   String?
+  challenge String?
+  source    String?
+  status    String   @default("NEW")
+  createdAt DateTime @default(now())
+  orgId     String?
+  org       Organization? @relation(fields: [orgId], references: [id])
+}
+
+model Vendor {
+  id           String   @id @default(uuid())
+  name         String
+  type         String
+  city         String?
+  contactEmail String?
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  orgId        String
+  org          Organization @relation(fields: [orgId], references: [id])
+  scores       VendorScore[]
+  shipments    Shipment[]
+}
+
+model VendorScore {
+  id               String   @id @default(uuid())
+  vendorId         String
+  vendor           Vendor   @relation(fields: [vendorId], references: [id])
+  scoredAt         DateTime @default(now())
+  qualityScore     Float
+  leadTimeScore    Float
+  pricingScore     Float
+  reliabilityScore Float
+  overallScore     Float
+  notes            String?
+}
+
+model SKU {
+  id           String   @id @default(uuid())
+  sku          String
+  name         String
+  category     String?
+  costPrice    Float?
+  sellingPrice Float?
+  reorderPoint Int      @default(50)
+  safetyStock  Int      @default(20)
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  orgId        String
+  org          Organization @relation(fields: [orgId], references: [id])
+  inventories  Inventory[]
+  @@unique([orgId, sku])
+}
+
+model Inventory {
+  id            String   @id @default(uuid())
+  quantity      Int
+  warehouseName String
+  daysOfCover   Float?
+  fillRate      Float?
+  lastUpdated   DateTime @default(now())
+  skuId         String
+  sku           SKU      @relation(fields: [skuId], references: [id])
+  orgId         String
+  org           Organization @relation(fields: [orgId], references: [id])
+}
+
+model Shipment {
+  id           String   @id @default(uuid())
+  awb          String?
+  status       String   @default("CREATED")
+  isOnTime     Boolean?
+  freightCost  Float?
+  dispatchedAt DateTime?
+  deliveredAt  DateTime?
+  createdAt    DateTime @default(now())
+  orgId        String
+  org          Organization @relation(fields: [orgId], references: [id])
+  vendorId     String?
+  vendor       Vendor?  @relation(fields: [vendorId], references: [id])
+}
+
+model AuditReport {
+  id              String   @id @default(uuid())
+  title           String
+  status          String   @default("DRAFT")
+  overallScore    Float?
+  responses       Json
+  recommendations Json?
+  pdfUrl          String?
+  completedAt     DateTime?
+  createdAt       DateTime @default(now())
+  orgId           String
+  org             Organization @relation(fields: [orgId], references: [id])
+  userId          String
+  user            User     @relation(fields: [userId], references: [id])
+  dimensionScores AuditDimensionScore[]
+}
+
+model AuditDimensionScore {
+  id           String @id @default(uuid())
+  dimension    String
+  score        Float
+  maxScore     Float  @default(100)
+  auditId      String
+  audit        AuditReport @relation(fields: [auditId], references: [id])
+}
+
+model CostReport {
+  id               String   @id @default(uuid())
+  month            Int
+  year             Int
+  lastMileCost     Float    @default(0)
+  warehousingCost  Float    @default(0)
+  returnsCost      Float    @default(0)
+  packagingCost    Float    @default(0)
+  totalCost        Float    @default(0)
+  savingsIdentified Float?
+  leakageItems     Json?
+  createdAt        DateTime @default(now())
+  orgId            String
+  org              Organization @relation(fields: [orgId], references: [id])
+  @@unique([orgId, month, year])
+}
+
+model Subscription {
+  id            String   @id @default(uuid())
+  plan          String
+  status        String   @default("ACTIVE")
+  amount        Float
+  startDate     DateTime
+  endDate       DateTime?
+  razorpaySubId String?
+  createdAt     DateTime @default(now())
+  orgId         String
+  org           Organization @relation(fields: [orgId], references: [id])
+  payments      Payment[]
+}
+
+model Payment {
+  id                String   @id @default(uuid())
+  amount            Float
+  status            String   @default("PENDING")
+  razorpayOrderId   String?
+  razorpayPaymentId String?
+  razorpaySignature String?
+  paidAt            DateTime?
+  createdAt         DateTime @default(now())
+  subscriptionId    String?
+  subscription      Subscription? @relation(fields: [subscriptionId], references: [id])
+}

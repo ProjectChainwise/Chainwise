@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="ChainWise Solutions — India's #1 Supply Chain Consulting & SCM Software for D2C Brands. Audit, Outsource, Automate your supply chain.">
+<meta name="keywords" content="supply chain consulting india, D2C supply chain, SCM audit, inventory management, vendor management, 3PL management">
+<meta property="og:title" content="ChainWise Solutions — SCM Intelligence for D2C Brands">
+<meta property="og:description" content="We audit, redesign and operate supply chains for D2C brands. Reduce costs by 40%, improve fill rates, and scale with confidence.">
+<meta property="og:image" content="https://chainwisesolutions.in/og-image.png">
+<meta property="og:url" content="https://chainwisesolutions.in">
+<meta name="twitter:card" content="summary_large_image">
+<title>ChainWise Solutions — Supply Chain Consulting & SCM Software for D2C Brands</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230D5C3A'/><path d='M6 16 L11 10 L16 16 L21 10 L26 16 M6 22 L11 16 L16 22 L21 16 L26 22' stroke='white' stroke-width='2.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+/* ─── RESET & VARS ──────────────────────────────────────────────────── */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --ink:#0A0C10;--ink2:#383D4A;--muted:#7A8090;
+  --bg:#F4F3EF;--white:#FFFFFF;
+  --green:#0D5C3A;--green2:#12B76A;--green3:#E7F5EE;--green4:#D0EDDC;
+  --gold:#C09030;--gold2:#FFF7E0;
+  --red:#D32F2F;
+  --border:#E0DDD5;--border2:#C8C4BA;
+  --shadow:0 1px 3px rgba(0,0,0,.06),0 4px 16px rgba(0,0,0,.04);
+  --shadow-lg:0 8px 40px rgba(0,0,0,.10);
+  --r:10px;--r-lg:16px;
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+ul,ol{list-style:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+
+/* ─── UTILITY ───────────────────────────────────────────────────────── */
+.container{max-width:1160px;margin:0 auto;padding:0 24px}
+.section{padding:96px 0}
+.section-sm{padding:64px 0}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;color:var(--green);text-transform:uppercase;letter-spacing:.1em;padding:5px 12px;background:var(--green3);border-radius:100px;margin-bottom:18px}
+.tag-dot{width:5px;height:5px;border-radius:50%;background:var(--green2);animation:blink 1.8s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+h2.heading{font-family:'Syne',sans-serif;font-size:clamp(30px,4.5vw,48px);font-weight:800;line-height:1.09;color:var(--ink)}
+.subheading{font-size:17px;color:var(--ink2);line-height:1.75;font-weight:300;max-width:540px;margin-top:14px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;border-radius:var(--r);font-size:14px;font-weight:500;transition:all .2s;line-height:1;white-space:nowrap}
+.btn-green{background:var(--green);color:#fff}.btn-green:hover{background:#0a4a2e;transform:translateY(-1px)}
+.btn-outline{border:1.5px solid var(--border2);color:var(--ink)}.btn-outline:hover{border-color:var(--ink2)}
+.btn-white{background:#fff;color:var(--green);font-weight:600}.btn-white:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.15)}
+.btn-ghost-white{border:1.5px solid rgba(255,255,255,.4);color:#fff}.btn-ghost-white:hover{border-color:#fff}
+.chip{display:inline-block;padding:3px 10px;border-radius:100px;font-size:11px;font-weight:600}
+.chip-green{background:var(--green3);color:var(--green)}
+.chip-gold{background:var(--gold2);color:var(--gold)}
+.chip-red{background:#FFEBEE;color:var(--red)}
+.chip-gray{background:#F0EFE9;color:var(--muted);border:1px solid var(--border)}
+
+/* ─── ANNOUNCEMENT BAR ──────────────────────────────────────────────── */
+.ann-bar{background:var(--green);color:#fff;text-align:center;padding:9px 24px;font-size:13px;display:flex;align-items:center;justify-content:center;gap:10px}
+.ann-bar a{color:var(--green2);font-weight:600;text-decoration:underline}
+
+/* ─── NAV ───────────────────────────────────────────────────────────── */
+nav{position:sticky;top:0;z-index:200;background:rgba(244,243,239,.95);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{display:flex;align-items:center;gap:9px;font-family:'Syne',sans-serif;font-weight:800;font-size:18px;color:var(--ink)}
+.logo-icon{width:30px;height:30px;background:var(--green);border-radius:7px;display:grid;place-items:center;flex-shrink:0}
+.logo-icon svg{width:17px;height:17px}
+.nav-links{display:flex;align-items:center;gap:28px}
+.nav-links a{font-size:13.5px;color:var(--ink2);font-weight:400;transition:color .2s;padding:4px 0}
+.nav-links a:hover{color:var(--green)}
+.nav-right{display:flex;align-items:center;gap:12px}
+.nav-login{font-size:13.5px;color:var(--ink2);font-weight:500;padding:7px 16px;border-radius:8px;transition:all .2s}
+.nav-login:hover{background:var(--green3);color:var(--green)}
+.nav-cta{background:var(--green);color:#fff;padding:8px 18px;border-radius:8px;font-size:13.5px;font-weight:500;transition:all .2s}
+.nav-cta:hover{background:#0a4a2e}
+.hamburger{display:none;flex-direction:column;gap:5px;padding:4px;cursor:pointer}
+.hamburger span{display:block;width:22px;height:2px;background:var(--ink);border-radius:2px;transition:all .3s}
+.mobile-menu{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:var(--bg);z-index:300;padding:24px;flex-direction:column}
+.mobile-menu.open{display:flex}
+.mobile-menu-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:40px}
+.mobile-menu nav a{display:block;font-size:22px;font-family:'Syne',sans-serif;font-weight:700;color:var(--ink);padding:14px 0;border-bottom:1px solid var(--border)}
+
+/* ─── HERO ──────────────────────────────────────────────────────────── */
+.hero{padding:80px 0 72px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-200px;right:-300px;width:700px;height:700px;background:radial-gradient(circle,rgba(18,183,106,.07) 0%,transparent 70%);pointer-events:none}
+.hero::after{content:'';position:absolute;bottom:-100px;left:-200px;width:500px;height:500px;background:radial-gradient(circle,rgba(201,144,48,.05) 0%,transparent 70%);pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:72px;align-items:center}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--green3);border:1px solid rgba(13,92,58,.18);padding:6px 14px;border-radius:100px;font-size:11.5px;font-weight:600;color:var(--green);margin-bottom:22px;text-transform:uppercase;letter-spacing:.08em}
+h1{font-family:'Syne',sans-serif;font-size:clamp(36px,5.5vw,62px);font-weight:800;line-height:1.05;color:var(--ink);margin-bottom:20px}
+h1 em{font-style:normal;color:var(--green);position:relative}
+.hero-sub{font-size:17.5px;color:var(--ink2);line-height:1.72;font-weight:300;max-width:460px;margin-bottom:36px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:48px}
+.hero-social-proof{display:flex;align-items:center;gap:16px;padding-top:40px;border-top:1px solid var(--border)}
+.sp-avatars{display:flex}
+.sp-avatars span{width:32px;height:32px;border-radius:50%;background:var(--green3);border:2px solid var(--bg);display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--green);margin-left:-8px;flex-shrink:0}
+.sp-avatars span:first-child{margin-left:0}
+.sp-text{font-size:13px;color:var(--ink2)}.sp-text strong{color:var(--ink)}
+
+/* Hero Card */
+.hero-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r-lg);padding:24px;box-shadow:var(--shadow-lg);position:relative}
+.hc-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.hc-title{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.hc-live{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--green2);font-weight:600}
+.hc-live::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--green2);animation:blink 1.4s infinite}
+.node{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:var(--r);background:var(--bg);border:1px solid var(--border);margin-bottom:8px;transition:all .2s}
+.node:hover{transform:translateX(3px)}
+.node.ok{background:var(--green3);border-color:rgba(13,92,58,.2)}
+.node.warn{background:var(--gold2);border-color:rgba(192,144,48,.25)}
+.node-ico{width:34px;height:34px;border-radius:8px;display:grid;place-items:center;font-size:17px;flex-shrink:0}
+.node-ico.ok{background:rgba(18,183,106,.15)}
+.node-ico.warn{background:rgba(192,144,48,.15)}
+.node-ico.gray{background:var(--border)}
+.node-body{flex:1;min-width:0}
+.node-name{font-size:13px;font-weight:500;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.node-meta{font-size:11.5px;color:var(--muted);margin-top:1px}
+.connector{width:1.5px;height:10px;background:var(--border);margin:0 0 8px 28px}
+.hc-score{margin-top:16px;background:var(--bg);border-radius:var(--r);padding:14px 16px;border:1px solid var(--border)}
+.hc-score-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.hc-score-label{font-size:12px;color:var(--ink2)}
+.hc-score-val{font-family:'Syne',sans-serif;font-size:20px;font-weight:700;color:var(--green)}
+.progress{height:5px;background:var(--border);border-radius:3px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--green2),var(--green));border-radius:3px;animation:grow .8s ease forwards}
+@keyframes grow{from{width:0}}
+.floating-badge{position:absolute;top:-14px;right:20px;background:var(--green);color:#fff;font-size:11px;font-weight:600;padding:5px 12px;border-radius:100px;display:flex;align-items:center;gap:5px}
+
+/* ─── STATS BAR ─────────────────────────────────────────────────────── */
+.stats-bar{background:var(--ink);padding:32px 0}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.stat{text-align:center}
+.stat-num{font-family:'Syne',sans-serif;font-size:36px;font-weight:800;color:#fff;line-height:1}
+.stat-label{font-size:13px;color:rgba(255,255,255,.45);margin-top:6px}
+.stat-sep{width:1px;background:rgba(255,255,255,.1);margin:0}
+
+/* ─── LOGOS ─────────────────────────────────────────────────────────── */
+.logos-section{padding:36px 0;border-bottom:1px solid var(--border)}
+.logos-label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;text-align:center;margin-bottom:20px}
+.logos-row{display:flex;align-items:center;justify-content:center;gap:40px;flex-wrap:wrap}
+.logo-chip{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:var(--border2);transition:color .2s}
+.logo-chip:hover{color:var(--muted)}
+
+/* ─── SERVICES ──────────────────────────────────────────────────────── */
+.services-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:52px;flex-wrap:wrap;gap:16px}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.scard{background:var(--white);border:1px solid var(--border);border-radius:var(--r-lg);padding:28px;position:relative;overflow:hidden;transition:all .25s;display:flex;flex-direction:column}
+.scard::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,transparent 70%,rgba(13,92,58,.03));pointer-events:none}
+.scard:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.scard.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+.scard-icon{width:46px;height:46px;border-radius:10px;display:grid;place-items:center;font-size:21px;margin-bottom:22px}
+.scard-icon.green{background:var(--green3)}
+.scard-icon.dark-green{background:rgba(18,183,106,.15)}
+.scard-tag{margin-bottom:12px}
+.scard-title{font-family:'Syne',sans-serif;font-size:19px;font-weight:700;color:var(--ink);margin-bottom:10px}
+.scard.dark .scard-title{color:#fff}
+.scard-desc{font-size:13.5px;color:var(--ink2);line-height:1.7;flex:1}
+.scard.dark .scard-desc{color:rgba(255,255,255,.6)}
+.scard-features{margin-top:20px;display:flex;flex-direction:column;gap:8px}
+.scard-features li{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.scard-features li::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--green2);flex-shrink:0}
+.scard.dark .scard-features li{color:rgba(255,255,255,.5)}
+.scard-link{display:inline-flex;align-items:center;gap:6px;margin-top:22px;font-size:13px;font-weight:500;color:var(--green);transition:gap .2s}
+.scard.dark .scard-link{color:var(--green2)}
+.scard-link:hover{gap:10px}
+
+/* ─── TOOLS ─────────────────────────────────────────────────────────── */
+.tools-section{background:var(--ink)}
+.tools-section .heading{color:#fff}
+.tools-section .subheading{color:rgba(255,255,255,.55)}
+.tools-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:52px}
+.tcard{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:var(--r-lg);padding:26px;transition:all .25s;position:relative;overflow:hidden}
+.tcard::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--green2),var(--green));transform:scaleX(0);transition:transform .3s;transform-origin:left}
+.tcard:hover{background:rgba(255,255,255,.07);border-color:rgba(18,183,106,.3)}
+.tcard:hover::after{transform:scaleX(1)}
+.tcard-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}
+.tcard-name{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;color:#fff}
+.tcard-badge{font-size:10px;padding:4px 10px;border-radius:100px;font-weight:600;white-space:nowrap;flex-shrink:0}
+.tb-live{background:rgba(18,183,106,.2);color:var(--green2)}
+.tb-pro{background:rgba(192,144,48,.2);color:#E8A928}
+.tb-soon{background:rgba(255,255,255,.1);color:rgba(255,255,255,.5)}
+.tcard-desc{font-size:13.5px;color:rgba(255,255,255,.5);line-height:1.65;margin-bottom:18px}
+.tcard-price{font-family:'Syne',sans-serif;font-size:22px;font-weight:700;color:#fff}
+.tcard-price span{font-size:13px;font-weight:400;color:rgba(255,255,255,.35)}
+.tcard-features{margin-top:14px;display:flex;flex-direction:column;gap:7px}
+.tcard-features li{font-size:12.5px;color:rgba(255,255,255,.45);display:flex;align-items:center;gap:7px}
+.tcard-features li::before{content:'';width:4px;height:4px;border-radius:50%;background:var(--green2);flex-shrink:0}
+.tcard-cta{display:inline-flex;align-items:center;gap:6px;margin-top:18px;font-size:13px;font-weight:500;color:var(--green2);transition:gap .2s}
+.tcard-cta:hover{gap:10px}
+
+/* ─── PROCESS ───────────────────────────────────────────────────────── */
+.process-section{background:var(--white)}
+.process-header{text-align:center;margin-bottom:64px}
+.process-header .subheading{margin:0 auto}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative}
+.steps::before{content:'';position:absolute;top:28px;left:calc(12.5% + 24px);right:calc(12.5% + 24px);height:1px;background:linear-gradient(90deg,var(--border),var(--green4),var(--border))}
+.step{padding:0 20px;text-align:center;position:relative}
+.step-num{width:56px;height:56px;border-radius:50%;background:var(--white);border:2px solid var(--green4);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:700;font-size:18px;color:var(--green);margin:0 auto 20px;position:relative;z-index:1;transition:all .3s}
+.step:hover .step-num{background:var(--green);color:#fff;border-color:var(--green);transform:scale(1.1)}
+.step-title{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;color:var(--ink);margin-bottom:10px}
+.step-desc{font-size:13px;color:var(--muted);line-height:1.65}
+.step-time{display:inline-block;margin-top:10px;font-size:11px;font-weight:600;color:var(--green);background:var(--green3);padding:3px 10px;border-radius:100px}
+
+/* ─── WHY ───────────────────────────────────────────────────────────── */
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.why-items{display:flex;flex-direction:column;gap:22px}
+.why-item{display:flex;gap:16px}
+.why-icon{width:44px;height:44px;border-radius:10px;background:var(--green3);display:grid;place-items:center;font-size:20px;flex-shrink:0;transition:all .3s}
+.why-item:hover .why-icon{background:var(--green);transform:scale(1.05)}
+.why-title{font-family:'Syne',sans-serif;font-size:15.5px;font-weight:700;color:var(--ink);margin-bottom:5px}
+.why-desc{font-size:13.5px;color:var(--muted);line-height:1.65}
+.metrics-panel{background:var(--ink);border-radius:var(--r-lg);padding:30px}
+.mp-title{font-size:11px;color:rgba(255,255,255,.35);text-transform:uppercase;letter-spacing:.1em;margin-bottom:22px}
+.mp-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mp-item{background:rgba(255,255,255,.05);border-radius:10px;padding:16px}
+.mp-num{font-family:'Syne',sans-serif;font-size:28px;font-weight:700;color:var(--green2);margin-bottom:3px}
+.mp-label{font-size:11.5px;color:rgba(255,255,255,.4);line-height:1.4}
+.mp-total{background:rgba(18,183,106,.12);border-radius:10px;padding:16px;grid-column:1/-1;display:flex;align-items:center;justify-content:space-between}
+.mp-total-label{font-size:13px;color:rgba(255,255,255,.5)}
+.mp-total-val{font-family:'Syne',sans-serif;font-size:24px;font-weight:700;color:#fff}
+
+/* ─── PRICING ───────────────────────────────────────────────────────── */
+.pricing-section{background:var(--bg)}
+.pricing-header{text-align:center;margin-bottom:56px}
+.pricing-header .subheading{margin:0 auto}
+.pricing-toggle{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:24px}
+.toggle-label{font-size:13px;color:var(--muted)}
+.toggle-label.active{color:var(--ink);font-weight:500}
+.toggle{width:44px;height:24px;background:var(--green);border-radius:100px;position:relative;cursor:pointer;transition:background .2s}
+.toggle-thumb{width:18px;height:18px;background:#fff;border-radius:50%;position:absolute;top:3px;left:3px;transition:transform .2s}
+.toggle.on .toggle-thumb{transform:translateX(20px)}
+.save-badge{background:var(--green3);color:var(--green);font-size:11px;font-weight:600;padding:3px 8px;border-radius:100px}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.pcard{background:var(--white);border:1.5px solid var(--border);border-radius:var(--r-lg);padding:30px;position:relative;transition:all .3s}
+.pcard.popular{border-color:var(--green);box-shadow:0 0 0 4px rgba(13,92,58,.06)}
+.popular-flag{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--green);color:#fff;font-size:11.5px;font-weight:600;padding:5px 16px;border-radius:100px;white-space:nowrap}
+.plan-name{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:14px}
+.plan-price{display:flex;align-items:flex-start;gap:2px;margin-bottom:4px}
+.plan-price-sym{font-size:22px;font-weight:700;color:var(--ink);padding-top:6px}
+.plan-price-num{font-family:'Syne',sans-serif;font-size:44px;font-weight:800;color:var(--ink);line-height:1}
+.plan-cycle{font-size:13px;color:var(--muted);margin-bottom:20px}
+.plan-desc{font-size:13.5px;color:var(--ink2);line-height:1.65;padding-bottom:20px;border-bottom:1px solid var(--border);margin-bottom:20px}
+.plan-features{display:flex;flex-direction:column;gap:11px;margin-bottom:28px}
+.pf-item{display:flex;align-items:flex-start;gap:9px;font-size:13.5px;color:var(--ink2)}
+.pf-item.off{color:var(--muted)}
+.pf-check{color:var(--green2);font-size:15px;flex-shrink:0}
+.pf-cross{color:var(--border2);font-size:15px;flex-shrink:0}
+.plan-btn{width:100%;padding:13px;border-radius:var(--r);font-size:14px;font-weight:500;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s}
+.plan-btn-solid{background:var(--green);color:#fff}.plan-btn-solid:hover{background:#0a4a2e}
+.plan-btn-outline{background:transparent;color:var(--ink);border:1.5px solid var(--border)}.plan-btn-outline:hover{border-color:var(--ink2)}
+
+/* ─── TESTIMONIALS ──────────────────────────────────────────────────── */
+.testimonials-section{background:var(--white)}
+.testimonials-header{text-align:center;margin-bottom:52px}
+.t-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.testi{background:var(--bg);border:1px solid var(--border);border-radius:var(--r-lg);padding:26px;transition:all .25s}
+.testi:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+.testi-stars{color:#FBBF24;font-size:13px;margin-bottom:14px;letter-spacing:2px}
+.testi-text{font-size:14px;color:var(--ink2);line-height:1.72;margin-bottom:20px;font-style:italic}
+.testi-author{display:flex;align-items:center;gap:12px}
+.testi-avatar{width:38px;height:38px;border-radius:50%;background:var(--green3);display:grid;place-items:center;font-family:'Syne',sans-serif;font-weight:700;font-size:13px;color:var(--green);flex-shrink:0}
+.testi-name{font-weight:500;font-size:13.5px;color:var(--ink)}
+.testi-role{font-size:12px;color:var(--muted)}
+.testi-result{display:inline-flex;align-items:center;gap:5px;margin-top:14px;font-size:12px;font-weight:600;color:var(--green);background:var(--green3);padding:4px 10px;border-radius:100px}
+
+/* ─── FAQ ───────────────────────────────────────────────────────────── */
+.faq-section{background:var(--bg)}
+.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:52px}
+.faq-item{background:var(--white);border:1px solid var(--border);border-radius:var(--r-lg);padding:24px;cursor:pointer;transition:all .2s}
+.faq-item:hover{border-color:var(--green4);box-shadow:var(--shadow)}
+.faq-q{display:flex;align-items:center;justify-content:space-between;gap:16px;font-family:'Syne',sans-serif;font-size:15px;font-weight:600;color:var(--ink)}
+.faq-ico{width:26px;height:26px;border-radius:50%;background:var(--green3);display:grid;place-items:center;color:var(--green);font-size:16px;flex-shrink:0;transition:transform .2s}
+.faq-item.open .faq-ico{transform:rotate(45deg)}
+.faq-a{font-size:13.5px;color:var(--muted);line-height:1.7;margin-top:14px;display:none}
+.faq-item.open .faq-a{display:block}
+
+/* ─── CTA SECTION ───────────────────────────────────────────────────── */
+.cta-section{background:var(--green);padding:88px 0}
+.cta-inner{text-align:center}
+.cta-inner h2{font-family:'Syne',sans-serif;font-size:clamp(32px,4vw,50px);font-weight:800;color:#fff;margin-bottom:16px}
+.cta-inner p{font-size:17px;color:rgba(255,255,255,.78);line-height:1.72;margin-bottom:36px;max-width:540px;margin-left:auto;margin-right:auto}
+.cta-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.cta-trust{display:flex;align-items:center;justify-content:center;gap:24px;margin-top:36px;flex-wrap:wrap}
+.cta-trust-item{display:flex;align-items:center;gap:8px;font-size:13px;color:rgba(255,255,255,.65)}
+.cta-trust-item::before{content:'✓';font-weight:700;color:var(--green2)}
+
+/* ─── FOOTER ────────────────────────────────────────────────────────── */
+footer{background:var(--ink);color:#fff;padding:64px 0 28px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px}
+.footer-brand .logo{color:#fff}
+.footer-desc{font-size:13.5px;color:rgba(255,255,255,.4);line-height:1.7;margin:16px 0}
+.footer-contact{font-size:13px;color:rgba(255,255,255,.35);display:flex;flex-direction:column;gap:7px}
+.footer-contact a{color:rgba(255,255,255,.35);transition:color .2s}
+.footer-contact a:hover{color:#fff}
+.footer-col-title{font-family:'Syne',sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:rgba(255,255,255,.35);margin-bottom:18px}
+.footer-links{display:flex;flex-direction:column;gap:10px}
+.footer-links a{font-size:13.5px;color:rgba(255,255,255,.5);transition:color .2s}
+.footer-links a:hover{color:#fff}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.07);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.footer-copy{font-size:12.5px;color:rgba(255,255,255,.3)}
+.footer-badges{display:flex;gap:10px}
+.footer-badge{font-size:11px;color:rgba(255,255,255,.3);border:1px solid rgba(255,255,255,.12);padding:4px 10px;border-radius:6px}
+.footer-social{display:flex;gap:12px}
+.social-link{width:32px;height:32px;border-radius:8px;background:rgba(255,255,255,.07);display:grid;place-items:center;color:rgba(255,255,255,.45);font-size:14px;transition:all .2s}
+.social-link:hover{background:var(--green);color:#fff}
+
+/* ─── CONTACT MODAL ─────────────────────────────────────────────────── */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:500;display:none;align-items:center;justify-content:center;padding:24px;backdrop-filter:blur(4px)}
+.modal-overlay.open{display:flex}
+.modal{background:var(--white);border-radius:var(--r-lg);padding:36px;max-width:520px;width:100%;position:relative;max-height:90vh;overflow-y:auto}
+.modal-close{position:absolute;top:16px;right:16px;width:32px;height:32px;border-radius:8px;background:var(--bg);display:grid;place-items:center;font-size:18px;color:var(--muted);cursor:pointer;transition:all .2s}
+.modal-close:hover{background:var(--border);color:var(--ink)}
+.modal-title{font-family:'Syne',sans-serif;font-size:22px;font-weight:700;color:var(--ink);margin-bottom:6px}
+.modal-sub{font-size:14px;color:var(--muted);margin-bottom:24px}
+.form-group{margin-bottom:16px}
+.form-label{display:block;font-size:13px;font-weight:500;color:var(--ink2);margin-bottom:6px}
+.form-input{width:100%;padding:11px 14px;border:1.5px solid var(--border);border-radius:var(--r);font-size:14px;font-family:'DM Sans',sans-serif;color:var(--ink);background:var(--white);transition:border-color .2s;outline:none}
+.form-input:focus{border-color:var(--green)}
+.form-input::placeholder{color:var(--muted)}
+textarea.form-input{resize:vertical;min-height:90px}
+.form-select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%237A8090' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.submit-btn{width:100%;padding:14px;background:var(--green);color:#fff;border:none;border-radius:var(--r);font-size:15px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;transition:background .2s;margin-top:4px}
+.submit-btn:hover{background:#0a4a2e}
+.form-note{font-size:12px;color:var(--muted);text-align:center;margin-top:12px}
+
+/* ─── RESPONSIVE ────────────────────────────────────────────────────── */
+@media(max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:48px}
+  .services-grid{grid-template-columns:1fr 1fr}
+  .tools-grid{grid-template-columns:1fr}
+  .why-grid{grid-template-columns:1fr;gap:40px}
+  .pricing-grid{grid-template-columns:1fr 1fr;gap:16px}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:32px}
+}
+@media(max-width:768px){
+  .section{padding:64px 0}
+  .nav-links,.nav-login{display:none}
+  .hamburger{display:flex}
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .services-grid{grid-template-columns:1fr}
+  .pricing-grid{grid-template-columns:1fr}
+  .t-grid{grid-template-columns:1fr}
+  .faq-grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr;gap:32px}
+  .steps::before{display:none}
+  .hero-actions{flex-direction:column;align-items:flex-start}
+  .cta-btns{flex-direction:column;align-items:center}
+  .footer-grid{grid-template-columns:1fr;gap:28px}
+}
+</style>
+</head>
+<body>
+
+<!-- ANNOUNCEMENT BAR -->
+<div class="ann-bar">
+  🎯 Limited slots open for Free SCM Audits this month —
+  <a href="#" onclick="openModal()">Book yours now →</a>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="container">
+    <div class="nav-inner">
+      <a href="/" class="logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M2 8.5L5.5 4.5L9 8.5L12.5 4.5L16 8.5M2 13L5.5 9L9 13L12.5 9L16 13" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        ChainWise Solutions
+      </a>
+      <div class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#tools">Tools</a>
+        <a href="#process">How It Works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div class="nav-right">
+        <a href="/platform" class="nav-login">Login</a>
+        <a href="#contact" class="nav-cta" onclick="openModal()">Book Free Audit</a>
+      </div>
+      <div class="hamburger" onclick="toggleMobile()">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobile-menu">
+  <div class="mobile-menu-header">
+    <a href="/" class="logo" onclick="toggleMobile()">
+      <div class="logo-icon"><svg viewBox="0 0 17 17" fill="none"><path d="M2 8.5L5.5 4.5L9 8.5L12.5 4.5L16 8.5M2 13L5.5 9L9 13L12.5 9L16 13" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      ChainWise
+    </a>
+    <button onclick="toggleMobile()" style="font-size:24px;color:var(--muted)">✕</button>
+  </div>
+  <nav>
+    <a href="#services" onclick="toggleMobile()">Services</a>
+    <a href="#tools" onclick="toggleMobile()">Tools</a>
+    <a href="#process" onclick="toggleMobile()">How It Works</a>
+    <a href="#pricing" onclick="toggleMobile()">Pricing</a>
+    <a href="/platform" onclick="toggleMobile()">Login to Platform</a>
+  </nav>
+  <div style="margin-top:32px">
+    <a class="btn btn-green" style="width:100%;justify-content:center" href="#" onclick="openModal();toggleMobile()">Book Free SCM Audit →</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <!-- Left -->
+      <div>
+        <div class="hero-eyebrow">
+          <div class="tag-dot"></div>
+          India's #1 D2C Supply Chain Specialists
+        </div>
+        <h1>Supply Chains That <em>Scale</em> With Your Brand</h1>
+        <p class="hero-sub">ChainWise audits, redesigns, and operates supply chains for Indian D2C brands — cutting costs by 40% and getting your ops to run on autopilot.</p>
+        <div class="hero-actions">
+          <a href="#" class="btn btn-green" onclick="openModal()">Book Free SCM Audit →</a>
+          <a href="#tools" class="btn btn-outline">Explore Our Tools</a>
+        </div>
+        <div class="hero-social-proof">
+          <div class="sp-avatars">
+            <span>AK</span><span>SR</span><span>MV</span><span>PJ</span><span style="background:var(--green);color:#fff">50+</span>
+          </div>
+          <div class="sp-text">Trusted by <strong>50+ D2C brands</strong> across India</div>
+        </div>
+      </div>
+      <!-- Right — Live Chain Card -->
+      <div>
+        <div class="hero-card">
+          <div class="floating-badge">
+            <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><circle cx="5" cy="5" r="4" fill="white" opacity=".3"/><circle cx="5" cy="5" r="2" fill="white"/></svg>
+            Live SCM Dashboard
+          </div>
+          <div class="hc-header">
+            <div class="hc-title">Supply Chain Health</div>
+            <div class="hc-live">Monitoring</div>
+          </div>
+          <div class="node ok">
+            <div class="node-ico ok">🏭</div>
+            <div class="node-body"><div class="node-name">Manufacturer — Tiruppur</div><div class="node-meta">Lead time: 18 days · Quality: 96%</div></div>
+            <div class="chip chip-green">Optimal</div>
+          </div>
+          <div class="connector"></div>
+          <div class="node warn">
+            <div class="node-ico warn">📦</div>
+            <div class="node-body"><div class="node-name">Warehouse — Mumbai</div><div class="node-meta">Fill rate: 73% ⚠ — action needed</div></div>
+            <div class="chip chip-gold">Review</div>
+          </div>
+          <div class="connector"></div>
+          <div class="node">
+            <div class="node-ico gray">🚚</div>
+            <div class="node-body"><div class="node-name">3PL — Pan India</div><div class="node-meta">On-time delivery: 91%</div></div>
+            <div class="chip chip-gray">Stable</div>
+          </div>
+          <div class="connector"></div>
+          <div class="node ok">
+            <div class="node-ico ok">🛍️</div>
+            <div class="node-body"><div class="node-name">Customer Delivery</div><div class="node-meta">Avg. 2.8 days · NPS: 72</div></div>
+            <div class="chip chip-green">On Track</div>
+          </div>
+          <div class="hc-score">
+            <div class="hc-score-row">
+              <div class="hc-score-label">Overall SCM Health Score</div>
+              <div class="hc-score-val">78 / 100</div>
+            </div>
+            <div class="progress"><div class="progress-fill" style="width:78%"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat"><div class="stat-num">40%</div><div class="stat-label">Avg. logistics cost reduction</div></div>
+      <div class="stat"><div class="stat-num">72hr</div><div class="stat-label">Full audit turnaround</div></div>
+      <div class="stat"><div class="stat-num">50+</div><div class="stat-label">D2C brands served</div></div>
+      <div class="stat"><div class="stat-num">₹12Cr+</div><div class="stat-label">Client savings identified</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- LOGOS -->
+<div class="logos-section">
+  <div class="container">
+    <div class="logos-label">Trusted across D2C categories</div>
+    <div class="logos-row">
+      <div class="logo-chip">Fashion &amp; Apparel</div>
+      <div class="logo-chip">Beauty &amp; Skincare</div>
+      <div class="logo-chip">Health &amp; Wellness</div>
+      <div class="logo-chip">Home &amp; Living</div>
+      <div class="logo-chip">Food &amp; Nutrition</div>
+      <div class="logo-chip">Electronics</div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="section" id="services">
+  <div class="container">
+    <div class="services-header">
+      <div>
+        <div class="tag"><div class="tag-dot"></div>What We Do</div>
+        <h2 class="heading">End-to-End SCM Consulting<br>&amp; Operations</h2>
+      </div>
+      <a href="#" class="btn btn-outline" onclick="openModal()">Talk to an Expert →</a>
+    </div>
+    <div class="services-grid">
+      <!-- Card 1 — Featured dark -->
+      <div class="scard dark">
+        <div class="chip chip-green" style="margin-bottom:20px">Most Requested</div>
+        <div class="scard-icon dark-green">🔍</div>
+        <div class="scard-title">SCM Audit &amp; Diagnosis</div>
+        <p class="scard-desc">A comprehensive 72-hour deep-dive into your entire supply chain. We uncover cost leakages, bottlenecks, vendor issues, and inventory blindspots — and deliver a prioritised action roadmap.</p>
+        <ul class="scard-features">
+          <li>Full vendor &amp; sourcing analysis</li>
+          <li>Inventory health &amp; DOC review</li>
+          <li>Fulfilment cost benchmarking</li>
+          <li>Risk, redundancy &amp; compliance check</li>
+          <li>90-day action roadmap with ROI</li>
+        </ul>
+        <a href="#" class="scard-link" onclick="openModal()">Book an Audit →</a>
+      </div>
+      <!-- Card 2 -->
+      <div class="scard">
+        <div class="chip chip-gold" style="margin-bottom:20px">Outsourcing</div>
+        <div class="scard-icon green">🔗</div>
+        <div class="scard-title">SCM Management as a Service</div>
+        <p class="scard-desc">We become your embedded supply chain team — managing vendors, warehouse ops, 3PL relationships, and fulfilment end-to-end so you can focus on building your brand.</p>
+        <ul class="scard-features">
+          <li>Dedicated SCM manager assigned</li>
+          <li>Vendor negotiation &amp; SLA management</li>
+          <li>Weekly performance dashboards</li>
+          <li>Escalation &amp; crisis handling 24/7</li>
+          <li>Scales with your GMV growth</li>
+        </ul>
+        <a href="#" class="scard-link" onclick="openModal()">Learn More →</a>
+      </div>
+      <!-- Card 3 -->
+      <div class="scard">
+        <div class="chip chip-green" style="margin-bottom:20px">Scale Strategy</div>
+        <div class="scard-icon green">📈</div>
+        <div class="scard-title">D2C Scale &amp; Growth Ops</div>
+        <p class="scard-desc">Purpose-built SCM strategy for brands scaling from ₹1Cr to ₹100Cr+. We design your fulfilment network, select your tech stack, and build an ops playbook for sustainable growth.</p>
+        <ul class="scard-features">
+          <li>Fulfilment &amp; dark store network design</li>
+          <li>WMS, OMS &amp; ERP vendor selection</li>
+          <li>Returns &amp; reverse logistics setup</li>
+          <li>Peak season &amp; sale preparedness</li>
+          <li>D2C to omnichannel expansion</li>
+        </ul>
+        <a href="#" class="scard-link" onclick="openModal()">Get Started →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS SECTION -->
+<section class="section tools-section" id="tools">
+  <div class="container">
+    <div class="tag" style="background:rgba(18,183,106,.15);color:var(--green2)"><div class="tag-dot"></div>Proprietary Software</div>
+    <h2 class="heading">SCM Tools Built for<br>D2C Reality</h2>
+    <p class="subheading" style="color:rgba(255,255,255,.55)">Not generic ERP. Laser-focused tools for Indian D2C brands — plug-and-play, data-driven, and actionable from day one.</p>
+    <div class="tools-grid">
+      <div class="tcard">
+        <div class="tcard-header">
+          <div class="tcard-name">AuditIQ™</div>
+          <div class="tcard-badge tb-live">Live</div>
+        </div>
+        <p class="tcard-desc">Run a structured SCM self-audit in under 60 minutes. Scores your supply chain across 8 dimensions and delivers a prioritised improvement roadmap with ROI estimates.</p>
+        <div class="tcard-price">₹4,999 <span>/ one-time report</span></div>
+        <ul class="tcard-features">
+          <li>8-dimension scoring (inventory, vendor, fulfilment, cost…)</li>
+          <li>AI-powered improvement recommendations</li>
+          <li>Downloadable PDF roadmap report</li>
+        </ul>
+        <a href="/platform" class="tcard-cta">Start Audit →</a>
+      </div>
+      <div class="tcard">
+        <div class="tcard-header">
+          <div class="tcard-name">InventoryPulse™</div>
+          <div class="tcard-badge tb-live">Live</div>
+        </div>
+        <p class="tcard-desc">Real-time inventory health dashboard. Tracks fill rates, DOC (days of cover), dead stock %, and reorder signals — integrated with Shopify, WooCommerce &amp; Unicommerce.</p>
+        <div class="tcard-price">₹9,999 <span>/ month</span></div>
+        <ul class="tcard-features">
+          <li>SKU-level health monitoring &amp; alerts</li>
+          <li>Shopify / Unicommerce native integration</li>
+          <li>Auto reorder recommendations</li>
+        </ul>
+        <a href="/platform" class="tcard-cta">View Demo →</a>
+      </div>
+      <div class="tcard">
+        <div class="tcard-header">
+          <div class="tcard-name">VendorScore™</div>
+          <div class="tcard-badge tb-pro">Pro</div>
+        </div>
+        <p class="tcard-desc">Continuously scores all your vendors on quality, lead time, pricing competitiveness, and reliability. Auto-generates vendor review decks and flags at-risk relationships.</p>
+        <div class="tcard-price">₹14,999 <span>/ month</span></div>
+        <ul class="tcard-features">
+          <li>Multi-dimensional vendor scoring</li>
+          <li>Auto-generated vendor review decks</li>
+          <li>Benchmarking vs. industry standards</li>
+        </ul>
+        <a href="/platform" class="tcard-cta">Learn More →</a>
+      </div>
+      <div class="tcard">
+        <div class="tcard-header">
+          <div class="tcard-name">CostLens™</div>
+          <div class="tcard-badge tb-pro">Pro</div>
+        </div>
+        <p class="tcard-desc">Maps and benchmarks your total landed cost vs. industry standards. Identifies cost leakage in freight, packaging, returns, and overheads — with a line-by-line savings plan.</p>
+        <div class="tcard-price">₹19,999 <span>/ month</span></div>
+        <ul class="tcard-features">
+          <li>Total landed cost visibility</li>
+          <li>Freight rate benchmarking (Delhivery, Shiprocket)</li>
+          <li>Monthly savings report with action items</li>
+        </ul>
+        <a href="/platform" class="tcard-cta">See CostLens →</a>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:40px">
+      <a href="/platform" class="btn btn-white">Access All Tools in the Platform →</a>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="section process-section" id="process">
+  <div class="container">
+    <div class="process-header">
+      <div class="tag" style="margin:0 auto 18px"><div class="tag-dot"></div>How It Works</div>
+      <h2 class="heading">From Chaos to Clarity<br>in 4 Steps</h2>
+      <p class="subheading" style="margin:14px auto 0">Most clients see measurable improvements within 30 days of engagement.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-title">Discovery Call</div>
+        <p class="step-desc">Free 30-min call to understand your brand, SCM pain points, and goals. No pitch — just honest diagnosis.</p>
+        <div class="step-time">Day 1</div>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-title">Data Deep Dive</div>
+        <p class="step-desc">We securely collect and analyse your inventory, vendor, and fulfilment data using our AuditIQ™ framework.</p>
+        <div class="step-time">Days 2–3</div>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-title">Audit &amp; Roadmap</div>
+        <p class="step-desc">Deliver a scored audit report with a 90-day improvement roadmap, cost projections, and quick wins.</p>
+        <div class="step-time">Days 4–5</div>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <div class="step-title">Execute &amp; Track</div>
+        <p class="step-desc">Implement with our team or independently. We track progress with live dashboards and weekly check-ins.</p>
+        <div class="step-time">Ongoing</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHAINWISE -->
+<section class="section" style="background:var(--white)">
+  <div class="container">
+    <div class="why-grid">
+      <div>
+        <div class="tag"><div class="tag-dot"></div>Why ChainWise</div>
+        <h2 class="heading">Built for D2C.<br>Not an Afterthought.</h2>
+        <div class="why-items" style="margin-top:36px">
+          <div class="why-item">
+            <div class="why-icon">🎯</div>
+            <div>
+              <div class="why-title">D2C-Only Specialists</div>
+              <p class="why-desc">We exclusively serve direct-to-consumer brands. Every framework, benchmark, and tool is calibrated for D2C realities — returns volatility, influencer demand spikes, and SKU proliferation.</p>
+            </div>
+          </div>
+          <div class="why-item">
+            <div class="why-icon">⚡</div>
+            <div>
+              <div class="why-title">Rapid, Measurable Impact</div>
+              <p class="why-desc">Our audit-to-action methodology is engineered for speed. Most clients see measurable cost reductions within 30 days — not in the next quarterly business review.</p>
+            </div>
+          </div>
+          <div class="why-item">
+            <div class="why-icon">🔐</div>
+            <div>
+              <div class="why-title">Your Data Stays Yours</div>
+              <p class="why-desc">All client data is NDA-protected, encrypted at rest, and never shared across clients. We operate with enterprise-grade data hygiene at startup speed.</p>
+            </div>
+          </div>
+          <div class="why-item">
+            <div class="why-icon">📊</div>
+            <div>
+              <div class="why-title">Outcomes, Not Hours</div>
+              <p class="why-desc">We price on outcomes — cost saved, service levels improved, operational KPIs hit. Our incentives are perfectly aligned with your growth.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="metrics-panel">
+          <div class="mp-title">Average Client Outcomes — First 6 Months</div>
+          <div class="mp-grid">
+            <div class="mp-item"><div class="mp-num">38%</div><div class="mp-label">Logistics cost reduction</div></div>
+            <div class="mp-item"><div class="mp-num">2.4×</div><div class="mp-label">Inventory turn improvement</div></div>
+            <div class="mp-item"><div class="mp-num">95%</div><div class="mp-label">Order fill rate achieved</div></div>
+            <div class="mp-item"><div class="mp-num">60%</div><div class="mp-label">Return processing time cut</div></div>
+            <div class="mp-total">
+              <div class="mp-total-label">Avg. annual savings per client</div>
+              <div class="mp-total-val">₹1.2 Cr+</div>
+            </div>
+          </div>
+          <div style="margin-top:20px;padding:16px;background:rgba(255,255,255,.05);border-radius:10px">
+            <div style="font-size:12px;color:rgba(255,255,255,.35);margin-bottom:10px">Client across industries</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <span style="font-size:11px;background:rgba(255,255,255,.08);color:rgba(255,255,255,.5);padding:4px 10px;border-radius:100px">Fashion</span>
+              <span style="font-size:11px;background:rgba(255,255,255,.08);color:rgba(255,255,255,.5);padding:4px 10px;border-radius:100px">Beauty</span>
+              <span style="font-size:11px;background:rgba(255,255,255,.08);color:rgba(255,255,255,.5);padding:4px 10px;border-radius:100px">Wellness</span>
+              <span style="font-size:11px;background:rgba(255,255,255,.08);color:rgba(255,255,255,.5);padding:4px 10px;border-radius:100px">Home Decor</span>
+              <span style="font-size:11px;background:rgba(255,255,255,.08);color:rgba(255,255,255,.5);padding:4px 10px;border-radius:100px">Food & Nutrition</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="section pricing-section" id="pricing">
+  <div class="container">
+    <div class="pricing-header">
+      <div class="tag"><div class="tag-dot"></div>Pricing</div>
+      <h2 class="heading">Transparent. Outcome-Based.</h2>
+      <p class="subheading">No hidden retainers. No bloated consulting fees. Start with an audit and scale up as you grow.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="pcard">
+        <div class="plan-name">Starter</div>
+        <div class="plan-price"><span class="plan-price-sym">₹</span><span class="plan-price-num">4,999</span></div>
+        <div class="plan-cycle">One-time SCM Audit Report</div>
+        <p class="plan-desc">For brands wanting a clear, expert picture of their supply chain health — before committing to any changes.</p>
+        <ul class="plan-features">
+          <li class="pf-item"><span class="pf-check">✓</span> AuditIQ™ full report (PDF)</li>
+          <li class="pf-item"><span class="pf-check">✓</span> 8-dimension scoring</li>
+          <li class="pf-item"><span class="pf-check">✓</span> 90-day action roadmap</li>
+          <li class="pf-item"><span class="pf-check">✓</span> 1 expert follow-up call</li>
+          <li class="pf-item off"><span class="pf-cross">–</span> Ongoing monitoring</li>
+          <li class="pf-item off"><span class="pf-cross">–</span> Software tools access</li>
+          <li class="pf-item off"><span class="pf-cross">–</span> Managed services</li>
+        </ul>
+        <button class="plan-btn plan-btn-outline" onclick="openModal()">Get Started</button>
+      </div>
+      <div class="pcard popular">
+        <div class="popular-flag">Most Popular</div>
+        <div class="plan-name">Growth</div>
+        <div class="plan-price"><span class="plan-price-sym">₹</span><span class="plan-price-num">24,999</span></div>
+        <div class="plan-cycle">per month · billed monthly</div>
+        <p class="plan-desc">Full SCM monitoring suite + strategy sessions. Ideal for brands doing ₹1–20Cr annually and ready to professionalise ops.</p>
+        <ul class="plan-features">
+          <li class="pf-item"><span class="pf-check">✓</span> Everything in Starter</li>
+          <li class="pf-item"><span class="pf-check">✓</span> InventoryPulse™ dashboard</li>
+          <li class="pf-item"><span class="pf-check">✓</span> VendorScore™ tracking</li>
+          <li class="pf-item"><span class="pf-check">✓</span> CostLens™ monthly report</li>
+          <li class="pf-item"><span class="pf-check">✓</span> Monthly SCM strategy call</li>
+          <li class="pf-item"><span class="pf-check">✓</span> WhatsApp support channel</li>
+          <li class="pf-item off"><span class="pf-cross">–</span> Dedicated SCM manager</li>
+        </ul>
+        <button class="plan-btn plan-btn-solid" onclick="openModal()">Get Started</button>
+      </div>
+      <div class="pcard">
+        <div class="plan-name">Enterprise</div>
+        <div class="plan-price" style="align-items:center"><span class="plan-price-num" style="font-size:32px">Custom</span></div>
+        <div class="plan-cycle">Full Outsourcing · Tailored</div>
+        <p class="plan-desc">We become your SCM team — end-to-end operations management for brands scaling past ₹20Cr or with complex supply chains.</p>
+        <ul class="plan-features">
+          <li class="pf-item"><span class="pf-check">✓</span> Everything in Growth</li>
+          <li class="pf-item"><span class="pf-check">✓</span> Dedicated SCM manager</li>
+          <li class="pf-item"><span class="pf-check">✓</span> Vendor negotiation managed</li>
+          <li class="pf-item"><span class="pf-check">✓</span> 3PL &amp; warehouse management</li>
+          <li class="pf-item"><span class="pf-check">✓</span> Full CostLens™ suite</li>
+          <li class="pf-item"><span class="pf-check">✓</span> 24/7 ops support &amp; escalation</li>
+          <li class="pf-item"><span class="pf-check">✓</span> Custom integrations &amp; reporting</li>
+        </ul>
+        <button class="plan-btn plan-btn-outline" onclick="openModal()">Book Discovery Call</button>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:28px;font-size:13px;color:var(--muted)">
+      All plans include a 14-day money-back guarantee. No long-term contract required for Growth plan.
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section testimonials-section">
+  <div class="container">
+    <div class="testimonials-header">
+      <div class="tag"><div class="tag-dot"></div>Client Stories</div>
+      <h2 class="heading">What D2C Founders Say</h2>
+    </div>
+    <div class="t-grid">
+      <div class="testi">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"ChainWise found ₹18 lakh in annual savings in our very first audit. The InventoryPulse tool alone paid for two full years of fees in the first quarter."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">AK</div>
+          <div><div class="testi-name">Arjun Khanna</div><div class="testi-role">Co-founder, Apparel D2C Brand · Mumbai</div></div>
+        </div>
+        <div class="testi-result">↓ 38% logistics cost in 90 days</div>
+      </div>
+      <div class="testi">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"We were bleeding on returns and had zero visibility into why. ChainWise set up our entire returns management process in 3 weeks. RTO went from 28% to 11%."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">SR</div>
+          <div><div class="testi-name">Sneha Rao</div><div class="testi-role">Founder, Beauty &amp; Wellness Brand · Bangalore</div></div>
+        </div>
+        <div class="testi-result">↓ RTO from 28% → 11%</div>
+      </div>
+      <div class="testi">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"VendorScore changed how we negotiate with suppliers. We now have hard data to back every conversation. Our vendor costs are down 22% year-on-year."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">MV</div>
+          <div><div class="testi-name">Mihir Vyas</div><div class="testi-role">Head of Ops, Home Décor D2C · Delhi</div></div>
+        </div>
+        <div class="testi-result">↓ 22% vendor cost reduction</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section faq-section" id="faq">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:0">
+      <div class="tag"><div class="tag-dot"></div>FAQ</div>
+      <h2 class="heading">Common Questions</h2>
+    </div>
+    <div class="faq-grid">
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">What size of D2C brand do you work with? <div class="faq-ico">+</div></div>
+        <div class="faq-a">We work with D2C brands at all stages — from ₹50L GMV startups to ₹100Cr+ scaling brands. Our Starter audit is designed for earlier-stage brands to build a strong foundation, while our Growth and Enterprise plans are best suited for brands doing ₹1Cr+ monthly revenue.</div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">How long does the SCM Audit take? <div class="faq-ico">+</div></div>
+        <div class="faq-a">Our standard audit is completed within 72 hours of receiving your data. We conduct an initial discovery call, collect your inventory, vendor, and fulfilment data, and return a full scored report with recommendations within 3 business days.</div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">Do you handle implementation, or just consulting? <div class="faq-ico">+</div></div>
+        <div class="faq-a">Both. Our Starter plan is pure consulting with actionable recommendations. Our Growth and Enterprise plans include hands-on implementation — we work directly with your 3PLs, vendors, and team to execute the roadmap. Enterprise clients get a dedicated SCM manager embedded in their operations.</div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">Which platforms do your tools integrate with? <div class="faq-ico">+</div></div>
+        <div class="faq-a">Currently supported: Shopify, WooCommerce, Unicommerce, Amazon Seller Central, Delhivery, Shiprocket, Xpressbees, and Bluedart. Flipkart, Meesho, and custom ERP integrations are coming soon. API access is available for Enterprise clients.</div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">Is our data safe with ChainWise? <div class="faq-ico">+</div></div>
+        <div class="faq-a">Absolutely. All client engagements begin with a signed NDA. Data is encrypted in transit and at rest, stored on Indian servers, and is never shared across clients or used for any purpose beyond your engagement. We're compliant with India's DPDP Act requirements.</div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">What results can I realistically expect? <div class="faq-ico">+</div></div>
+        <div class="faq-a">Our average client sees 15–40% reduction in logistics costs, 20–30% improvement in fill rates, and identifies 5–15% of GMV in previously hidden cost leakage within the first 90 days. Results vary by brand size and current operations maturity. We provide honest projections in your audit report.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <div class="container">
+    <div class="cta-inner">
+      <h2>Ready to Fix Your Supply Chain?</h2>
+      <p>Book a free 30-minute discovery call. No sales pitch — just an honest look at where your supply chain is leaving money on the table.</p>
+      <div class="cta-btns">
+        <a href="#" class="btn btn-white" onclick="openModal()">Book Free Discovery Call →</a>
+        <a href="https://wa.me/919999999999?text=Hi ChainWise, I'd like to learn more about your SCM services" target="_blank" class="btn btn-ghost-white">💬 WhatsApp Us</a>
+      </div>
+      <div class="cta-trust">
+        <div class="cta-trust-item">Free 30-min discovery call</div>
+        <div class="cta-trust-item">No long-term commitment</div>
+        <div class="cta-trust-item">NDA signed before data sharing</div>
+        <div class="cta-trust-item">Results in 30 days or refund</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="/" class="logo" style="color:#fff">
+          <div class="logo-icon"><svg viewBox="0 0 17 17" fill="none"><path d="M2 8.5L5.5 4.5L9 8.5L12.5 4.5L16 8.5M2 13L5.5 9L9 13L12.5 9L16 13" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          ChainWise Solutions
+        </a>
+        <p class="footer-desc">India's first D2C-focused supply chain consulting and software company. Making world-class SCM accessible for every growing brand.</p>
+        <div class="footer-contact">
+          <a href="mailto:hello@chainwisesolutions.in">hello@chainwisesolutions.in</a>
+          <a href="tel:+919999999999">+91 99999 99999</a>
+          <span>📍 Nagpur &amp; Mumbai, India</span>
+          <a href="https://chainwisesolutions.in">chainwisesolutions.in</a>
+        </div>
+        <div class="footer-social" style="margin-top:16px">
+          <a class="social-link" href="https://linkedin.com" target="_blank" title="LinkedIn">in</a>
+          <a class="social-link" href="https://twitter.com" target="_blank" title="Twitter">𝕏</a>
+          <a class="social-link" href="https://instagram.com" target="_blank" title="Instagram">ig</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Services</div>
+        <div class="footer-links">
+          <a href="#services">SCM Audit</a>
+          <a href="#services">Outsourced SCM</a>
+          <a href="#services">D2C Scale Strategy</a>
+          <a href="#services">Returns Management</a>
+          <a href="#services">Vendor Management</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Tools</div>
+        <div class="footer-links">
+          <a href="/platform">AuditIQ™</a>
+          <a href="/platform">InventoryPulse™</a>
+          <a href="/platform">VendorScore™</a>
+          <a href="/platform">CostLens™</a>
+          <a href="/platform">Platform Login</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Company</div>
+        <div class="footer-links">
+          <a href="/about">About Us</a>
+          <a href="/case-studies">Case Studies</a>
+          <a href="/blog">Blog</a>
+          <a href="/careers">Careers</a>
+          <a href="/privacy">Privacy Policy</a>
+          <a href="/terms">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 ChainWise Solutions Pvt. Ltd. · CIN: U74999MH2025PTC000000 · GST: 27XXXXX1234A1ZX</div>
+      <div class="footer-badges">
+        <div class="footer-badge">🔒 SSL Secured</div>
+        <div class="footer-badge">🇮🇳 Made in India</div>
+        <div class="footer-badge">DPDP Compliant</div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- CONTACT MODAL -->
+<div class="modal-overlay" id="modal" onclick="closeModalOutside(event)">
+  <div class="modal">
+    <div class="modal-close" onclick="closeModal()">✕</div>
+    <div class="modal-title">Book Your Free SCM Audit</div>
+    <div class="modal-sub">Fill in the form and our team will reach out within 4 business hours.</div>
+    <div class="form-grid">
+      <div class="form-group">
+        <label class="form-label">Your Name *</label>
+        <input type="text" class="form-input" placeholder="Arjun Sharma" id="f-name">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Brand / Company *</label>
+        <input type="text" class="form-input" placeholder="Your Brand Name" id="f-brand">
+      </div>
+    </div>
+    <div class="form-grid">
+      <div class="form-group">
+        <label class="form-label">Email Address *</label>
+        <input type="email" class="form-input" placeholder="you@brand.com" id="f-email">
+      </div>
+      <div class="form-group">
+        <label class="form-label">WhatsApp Number *</label>
+        <input type="tel" class="form-input" placeholder="+91 98765 43210" id="f-phone">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Annual Revenue (approximate)</label>
+      <select class="form-input form-select" id="f-revenue">
+        <option value="">Select range</option>
+        <option>Under ₹1 Crore</option>
+        <option>₹1–5 Crore</option>
+        <option>₹5–20 Crore</option>
+        <option>₹20–100 Crore</option>
+        <option>₹100 Crore+</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Biggest SCM Challenge Right Now</label>
+      <textarea class="form-input" placeholder="e.g. High return rates, poor vendor reliability, inventory stockouts…" id="f-challenge"></textarea>
+    </div>
+    <button class="submit-btn" onclick="submitForm()">Book Free Discovery Call →</button>
+    <div class="form-note">By submitting, you agree to our <a href="/privacy" style="color:var(--green)">Privacy Policy</a>. We'll sign an NDA before any data sharing.</div>
+  </div>
+</div>
+
+<script>
+// Modal
+function openModal(){document.getElementById('modal').classList.add('open');document.body.style.overflow='hidden'}
+function closeModal(){document.getElementById('modal').classList.remove('open');document.body.style.overflow=''}
+function closeModalOutside(e){if(e.target.id==='modal')closeModal()}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()})
+
+// Mobile menu
+function toggleMobile(){
+  const m=document.getElementById('mobile-menu');
+  m.classList.toggle('open');
+  document.body.style.overflow=m.classList.contains('open')?'hidden':'';
+}
+
+// FAQ accordion
+function toggleFaq(el){
+  const isOpen=el.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+  if(!isOpen)el.classList.add('open');
+}
+
+// Form submit
+function submitForm(){
+  const name=document.getElementById('f-name').value;
+  const email=document.getElementById('f-email').value;
+  const phone=document.getElementById('f-phone').value;
+  const brand=document.getElementById('f-brand').value;
+  if(!name||!email||!phone||!brand){
+    alert('Please fill in all required fields.');return;
+  }
+  // Replace with actual form submission endpoint
+  fetch('/api/v1/leads',{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({
+      name,email,phone,brand,
+      revenue:document.getElementById('f-revenue').value,
+      challenge:document.getElementById('f-challenge').value,
+      source:'website_audit_cta'
+    })
+  }).then(()=>{
+    closeModal();
+    showSuccess();
+  }).catch(()=>{
+    // Fallback: open WhatsApp
+    window.open(`https://wa.me/919999999999?text=Hi ChainWise! I'm ${name} from ${brand}. I'd like to book a free SCM audit.`,'_blank');
+    closeModal();
+  });
+}
+
+function showSuccess(){
+  const toast=document.createElement('div');
+  toast.style.cssText='position:fixed;bottom:24px;right:24px;background:#0D5C3A;color:white;padding:16px 24px;border-radius:12px;font-size:14px;font-weight:500;z-index:999;box-shadow:0 8px 32px rgba(0,0,0,.2);animation:slideIn .3s ease';
+  toast.textContent='✓ Submitted! We\'ll reach out within 4 hours.';
+  document.body.appendChild(toast);
+  setTimeout(()=>toast.remove(),4000);
+}
+
+// Smooth scroll + active nav
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const href=a.getAttribute('href');
+    if(href==='#'&&!a.getAttribute('onclick'))return;
+    if(href.startsWith('#')&&href.length>1){
+      e.preventDefault();
+      document.querySelector(href)?.scrollIntoView({behavior:'smooth'});
+    }
+  });
+});
+
+// Scroll animations
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){e.target.style.opacity='1';e.target.style.transform='translateY(0)'}
+  });
+},{threshold:.1});
+document.querySelectorAll('.scard,.tcard,.testi,.pcard,.step,.why-item').forEach(el=>{
+  el.style.cssText='opacity:0;transform:translateY(20px);transition:opacity .5s ease,transform .5s ease';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>

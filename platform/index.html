@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChainWise Platform — SCM Intelligence</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230D5C3A'/><path d='M6 16 L11 10 L16 16 L21 10 L26 16 M6 22 L11 16 L16 22 L21 16 L26 22' stroke='white' stroke-width='2.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0B0D12;--s1:#12151E;--s2:#181C27;--s3:#1E2333;--s4:#242840;
+  --b1:rgba(255,255,255,.06);--b2:rgba(255,255,255,.10);--b3:rgba(255,255,255,.15);
+  --t1:#EDF0F8;--t2:rgba(237,240,248,.65);--t3:rgba(237,240,248,.35);--t4:rgba(237,240,248,.18);
+  --green:#12B76A;--green-d:#0D5C3A;--green-bg:rgba(18,183,106,.12);--green-border:rgba(18,183,106,.25);
+  --gold:#E8A928;--gold-bg:rgba(232,169,40,.12);
+  --red:#F04438;--red-bg:rgba(240,68,56,.12);
+  --blue:#3B82F6;--blue-bg:rgba(59,130,246,.12);
+  --purple:#8B5CF6;--purple-bg:rgba(139,92,246,.12);
+  --r:8px;--r-lg:12px;
+}
+html,body{height:100%;font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--t1);overflow:hidden;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+input,select,textarea{font-family:inherit}
+
+/* ─── LAYOUT ─────────────────────────────────────────────────────────── */
+#app{height:100%;display:flex;flex-direction:column}
+.shell{flex:1;display:flex;overflow:hidden}
+.sidebar{width:228px;background:var(--s1);border-right:1px solid var(--b1);display:flex;flex-direction:column;flex-shrink:0;height:100%;overflow-y:auto}
+.main-area{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0}
+.topbar{height:54px;background:var(--s1);border-bottom:1px solid var(--b1);display:flex;align-items:center;justify-content:space-between;padding:0 24px;flex-shrink:0}
+.content-scroll{flex:1;overflow-y:auto;padding:24px;background:var(--bg)}
+
+/* ─── AUTH SCREEN ────────────────────────────────────────────────────── */
+#auth-screen{position:fixed;inset:0;background:var(--bg);z-index:999;display:flex;align-items:center;justify-content:center}
+.auth-card{background:var(--s1);border:1px solid var(--b1);border-radius:16px;padding:40px;width:420px;max-width:calc(100vw - 48px)}
+.auth-logo{display:flex;align-items:center;gap:10px;margin-bottom:32px}
+.auth-logo-icon{width:34px;height:34px;background:var(--green-d);border-radius:8px;display:grid;place-items:center}
+.auth-logo-icon svg{width:18px;height:18px}
+.auth-logo-text{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:var(--t1)}
+.auth-title{font-family:'Syne',sans-serif;font-size:24px;font-weight:700;color:var(--t1);margin-bottom:6px}
+.auth-sub{font-size:14px;color:var(--t3);margin-bottom:28px}
+.auth-tabs{display:flex;background:var(--s2);border-radius:var(--r);padding:4px;margin-bottom:24px}
+.auth-tab{flex:1;padding:8px;border-radius:6px;font-size:13px;color:var(--t3);text-align:center;cursor:pointer;transition:all .2s}
+.auth-tab.active{background:var(--s3);color:var(--t1);font-weight:500}
+.form-group{margin-bottom:14px}
+.form-label{display:block;font-size:12px;color:var(--t3);margin-bottom:6px;font-weight:500;text-transform:uppercase;letter-spacing:.05em}
+.form-input{width:100%;padding:10px 13px;background:var(--s2);border:1px solid var(--b2);border-radius:var(--r);font-size:14px;color:var(--t1);outline:none;transition:border-color .2s}
+.form-input:focus{border-color:var(--green-border)}
+.form-input::placeholder{color:var(--t4)}
+.form-input option{background:var(--s2)}
+.auth-btn{width:100%;padding:12px;background:var(--green-d);color:#fff;border-radius:var(--r);font-size:14px;font-weight:500;cursor:pointer;margin-top:6px;transition:background .2s}
+.auth-btn:hover{background:#0a4a2e}
+.auth-note{font-size:12px;color:var(--t4);text-align:center;margin-top:14px}
+.auth-demo{background:var(--green-bg);border:1px solid var(--green-border);border-radius:var(--r);padding:12px;margin-bottom:20px;font-size:13px;color:var(--green)}
+
+/* ─── SIDEBAR ────────────────────────────────────────────────────────── */
+.sb-logo{padding:18px 18px 14px;border-bottom:1px solid var(--b1);display:flex;align-items:center;gap:9px}
+.sb-logo-icon{width:28px;height:28px;background:var(--green-d);border-radius:7px;display:grid;place-items:center;flex-shrink:0}
+.sb-logo-icon svg{width:15px;height:15px}
+.sb-logo-text{font-family:'Syne',sans-serif;font-size:15px;font-weight:800;color:var(--t1)}
+.sb-logo-sub{font-size:10px;color:var(--t4)}
+.sb-section{padding:10px 10px 4px}
+.sb-section-label{font-size:10px;color:var(--t4);text-transform:uppercase;letter-spacing:.1em;padding:0 8px;margin-bottom:6px}
+.nav-btn{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:var(--r);cursor:pointer;transition:all .15s;width:100%;text-align:left;color:var(--t3);font-size:13px}
+.nav-btn:hover{background:var(--s2);color:var(--t1)}
+.nav-btn.active{background:var(--green-bg);color:var(--green)}
+.nav-btn .nb-icon{font-size:14px;width:18px;text-align:center}
+.nav-btn .nb-badge{margin-left:auto;font-size:10px;background:var(--red-bg);color:var(--red);padding:2px 7px;border-radius:100px;font-weight:600}
+.sb-footer{padding:14px;border-top:1px solid var(--b1);margin-top:auto}
+.sb-user{display:flex;align-items:center;gap:10px}
+.sb-avatar{width:30px;height:30px;border-radius:50%;background:var(--green-bg);display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--green);flex-shrink:0}
+.sb-user-name{font-size:13px;color:var(--t2)}
+.sb-plan{font-size:10px;background:var(--green-bg);color:var(--green);padding:2px 8px;border-radius:100px;margin-top:2px;display:inline-block}
+.sb-logout{margin-top:10px;width:100%;padding:7px;background:var(--s2);border-radius:var(--r);font-size:12px;color:var(--t3);cursor:pointer;transition:all .2s;text-align:center}
+.sb-logout:hover{color:var(--t1);background:var(--s3)}
+
+/* ─── TOPBAR ─────────────────────────────────────────────────────────── */
+.tb-title{font-family:'Syne',sans-serif;font-size:17px;font-weight:700;color:var(--t1)}
+.tb-right{display:flex;align-items:center;gap:10px}
+.tb-chip{padding:5px 12px;border-radius:6px;border:1px solid var(--b2);background:transparent;color:var(--t3);font-size:12px;cursor:pointer;transition:all .15s}
+.tb-chip:hover{background:var(--s2);color:var(--t1)}
+.tb-chip.primary{background:var(--green-d);border-color:var(--green-d);color:#fff}
+.tb-chip.primary:hover{background:#0a4a2e}
+.tb-live{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--green);background:var(--green-bg);padding:4px 10px;border-radius:100px}
+.tb-live::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--green);animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.tb-notif{position:relative}
+.notif-dot{position:absolute;top:-2px;right:-2px;width:7px;height:7px;border-radius:50%;background:var(--red);border:1.5px solid var(--s1)}
+
+/* ─── GENERIC COMPONENTS ─────────────────────────────────────────────── */
+.page{display:none}.page.active{display:block}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+.kpi{background:var(--s1);border:1px solid var(--b1);border-radius:var(--r-lg);padding:16px}
+.kpi-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.kpi-lbl{font-size:11px;color:var(--t4);text-transform:uppercase;letter-spacing:.07em}
+.kpi-ico{font-size:16px}
+.kpi-val{font-family:'Syne',sans-serif;font-size:26px;font-weight:700;color:var(--t1);margin-bottom:4px}
+.kpi-val.green{color:var(--green)}.kpi-val.red{color:var(--red)}.kpi-val.gold{color:var(--gold)}
+.kpi-delta{font-size:11px;color:var(--t4)}
+.kpi-delta .pos{color:var(--green)}.kpi-delta .neg{color:var(--red)}
+.card{background:var(--s1);border:1px solid var(--b1);border-radius:var(--r-lg);overflow:hidden;margin-bottom:16px}
+.card-header{padding:16px 20px;border-bottom:1px solid var(--b1);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.card-title{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:var(--t1)}
+.card-sub{font-size:12px;color:var(--t4)}
+.card-body{padding:20px}
+.pill{padding:3px 9px;border-radius:100px;font-size:11px;font-weight:600;white-space:nowrap}
+.pill-g{background:var(--green-bg);color:var(--green)}
+.pill-r{background:var(--red-bg);color:var(--red)}
+.pill-gold{background:var(--gold-bg);color:var(--gold)}
+.pill-b{background:var(--blue-bg);color:var(--blue)}
+.pill-p{background:var(--purple-bg);color:var(--purple)}
+table{width:100%;border-collapse:collapse}
+th{padding:9px 16px;font-size:10.5px;color:var(--t4);text-transform:uppercase;letter-spacing:.08em;text-align:left;font-weight:500;background:var(--s2)}
+td{padding:11px 16px;font-size:13px;color:var(--t2);border-top:1px solid var(--b1)}
+tr:hover td{background:var(--s2)}
+.progress-bar{height:5px;background:var(--s2);border-radius:3px;overflow:hidden;margin-top:6px}
+.progress-fill{height:100%;border-radius:3px}
+.pf-g{background:var(--green)}.pf-gold{background:var(--gold)}.pf-r{background:var(--red)}
+.section-2col{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-bottom:16px}
+.section-3col{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.section-2col-eq{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.inv-metric{background:var(--s1);border:1px solid var(--b1);border-radius:var(--r-lg);padding:16px}
+.inv-metric-lbl{font-size:11px;color:var(--t4);margin-bottom:8px;text-transform:uppercase;letter-spacing:.07em}
+.inv-metric-val{font-family:'Syne',sans-serif;font-size:22px;font-weight:700;color:var(--t1)}
+.inv-metric-sub{font-size:11.5px;color:var(--t4);margin-top:4px}
+.btn-sm{padding:6px 14px;border-radius:6px;font-size:12px;font-weight:500;cursor:pointer;transition:all .2s}
+.btn-sm-g{background:var(--green-d);color:#fff;border:none}.btn-sm-g:hover{background:#0a4a2e}
+.btn-sm-outline{background:transparent;color:var(--t3);border:1px solid var(--b2)}.btn-sm-outline:hover{background:var(--s2);color:var(--t1)}
+.filter-row{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.filter-chip{padding:5px 12px;border-radius:6px;border:1px solid var(--b2);background:transparent;color:var(--t3);font-size:12px;cursor:pointer;transition:all .15s}
+.filter-chip.active{background:var(--green-bg);border-color:var(--green-border);color:var(--green)}
+.empty-state{text-align:center;padding:48px 24px}
+.empty-icon{font-size:36px;margin-bottom:12px}
+.empty-title{font-family:'Syne',sans-serif;font-size:16px;font-weight:600;color:var(--t2);margin-bottom:6px}
+.empty-desc{font-size:13px;color:var(--t4)}
+/* Score rings */
+.score-ring{position:relative;display:inline-flex;align-items:center;justify-content:center}
+.ring-label{position:absolute;text-align:center}
+.ring-num{font-family:'Syne',sans-serif;font-size:22px;font-weight:700;color:var(--t1)}
+.ring-sub{font-size:10px;color:var(--t4)}
+/* Vendor cards */
+.vendor-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
+.vcard{background:var(--s1);border:1px solid var(--b1);border-radius:var(--r-lg);padding:18px}
+.vcard-name{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:var(--t1)}
+.vcard-type{font-size:11px;color:var(--t4);margin-bottom:14px;margin-top:2px}
+.vscore-row{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.vscore-lbl{font-size:12px;color:var(--t4);width:86px;flex-shrink:0}
+.vscore-track{flex:1;height:4px;background:var(--s2);border-radius:2px;overflow:hidden}
+.vscore-fill{height:100%;border-radius:2px}
+.vscore-val{font-size:12px;color:var(--t2);width:28px;text-align:right;flex-shrink:0}
+.vcard-total{display:flex;align-items:center;justify-content:space-between;margin-top:14px;padding-top:12px;border-top:1px solid var(--b1)}
+.vcard-total-lbl{font-size:12px;color:var(--t4)}
+.vcard-total-val{font-family:'Syne',sans-serif;font-size:20px;font-weight:700}
+/* Cost leakage */
+.leakage-alert{background:var(--red-bg);border:1px solid rgba(240,68,56,.2);border-radius:var(--r-lg);padding:18px;margin-bottom:16px}
+.leakage-title{font-family:'Syne',sans-serif;font-size:14px;font-weight:600;color:var(--red);margin-bottom:12px}
+.leakage-item{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;background:rgba(240,68,56,.07);border-radius:var(--r);margin-bottom:6px}
+.leakage-name{font-size:13px;color:var(--t2)}
+.leakage-amt{font-family:'Syne',sans-serif;font-size:13px;font-weight:600;color:var(--red)}
+/* Audit */
+.audit-q-block{margin-bottom:20px}
+.audit-q-text{font-size:13.5px;color:var(--t2);margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.audit-q-val{font-size:16px;font-weight:700;color:var(--green)}
+input[type=range]{width:100%;accent-color:var(--green);cursor:pointer}
+.slider-range{display:flex;justify-content:space-between;font-size:10px;color:var(--t4);margin-top:4px}
+/* Bar chart */
+.bar-chart-wrap{height:120px;display:flex;align-items:flex-end;gap:6px;padding:0 4px;position:relative;border-bottom:1px solid var(--b1);margin-bottom:8px}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}
+.bar-block{width:100%;border-radius:3px 3px 0 0;min-height:3px;transition:all .3s}
+.bar-block.g{background:var(--green)}.bar-block.g2{background:rgba(18,183,106,.3)}
+.bar-months{display:flex;gap:6px;padding:0 4px}
+.bar-month{flex:1;text-align:center;font-size:10px;color:var(--t4)}
+.legend-row{display:flex;gap:16px;margin-top:8px;flex-wrap:wrap}
+.legend-item{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--t3)}
+.legend-dot{width:8px;height:8px;border-radius:2px}
+/* Reports page */
+.report-card{background:var(--s1);border:1px solid var(--b1);border-radius:var(--r-lg);padding:18px;display:flex;align-items:center;gap:16px;margin-bottom:10px;transition:all .2s;cursor:pointer}
+.report-card:hover{border-color:var(--b2);background:var(--s2)}
+.report-icon{width:40px;height:40px;border-radius:10px;background:var(--s2);display:grid;place-items:center;font-size:20px;flex-shrink:0}
+.report-name{font-size:14px;font-weight:500;color:var(--t1)}
+.report-meta{font-size:12px;color:var(--t4);margin-top:2px}
+.report-dl{font-size:12px;color:var(--blue);display:flex;align-items:center;gap:4px;margin-left:auto;white-space:nowrap}
+/* Alerts */
+.alert-item{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;border-radius:var(--r-lg);border:1px solid var(--b1);margin-bottom:10px;background:var(--s1);transition:all .2s}
+.alert-item:hover{background:var(--s2)}
+.alert-icon{font-size:18px;flex-shrink:0;margin-top:1px}
+.alert-title{font-size:13.5px;font-weight:500;color:var(--t1);margin-bottom:3px}
+.alert-desc{font-size:12.5px;color:var(--t3)}
+.alert-meta{font-size:11px;color:var(--t4);margin-top:6px;display:flex;align-items:center;gap:10px}
+/* Toast */
+.toast{position:fixed;bottom:24px;right:24px;background:var(--green-d);color:#fff;padding:14px 20px;border-radius:var(--r-lg);font-size:13px;font-weight:500;z-index:9999;box-shadow:0 8px 32px rgba(0,0,0,.4);transform:translateY(0);opacity:1;transition:all .3s}
+.toast.hide{transform:translateY(20px);opacity:0}
+</style>
+</head>
+<body>
+<div id="app">
+
+<!-- AUTH SCREEN -->
+<div id="auth-screen">
+  <div class="auth-card">
+    <div class="auth-logo">
+      <div class="auth-logo-icon"><svg viewBox="0 0 17 17" fill="none"><path d="M2 8.5L5.5 4.5L9 8.5L12.5 4.5L16 8.5M2 13L5.5 9L9 13L12.5 9L16 13" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div><div class="auth-logo-text">ChainWise</div><div style="font-size:10px;color:var(--t4)">SCM Intelligence Platform</div></div>
+    </div>
+    <div class="auth-tabs">
+      <div class="auth-tab active" onclick="switchTab('login',this)">Sign In</div>
+      <div class="auth-tab" onclick="switchTab('register',this)">Create Account</div>
+    </div>
+    <div class="auth-demo">💡 Demo: use <strong>demo@chainwise.in</strong> / <strong>demo1234</strong> to explore</div>
+    <!-- Login -->
+    <div id="tab-login">
+      <div class="form-group"><label class="form-label">Email</label><input class="form-input" type="email" id="login-email" placeholder="you@brand.com" value="demo@chainwise.in"></div>
+      <div class="form-group"><label class="form-label">Password</label><input class="form-input" type="password" id="login-pass" placeholder="••••••••" value="demo1234"></div>
+      <button class="auth-btn" onclick="doLogin()">Sign In →</button>
+      <div class="auth-note">Forgot password? <a href="#" style="color:var(--green)">Reset it</a></div>
+    </div>
+    <!-- Register -->
+    <div id="tab-register" style="display:none">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div class="form-group"><label class="form-label">Your Name</label><input class="form-input" type="text" placeholder="Arjun Sharma" id="reg-name"></div>
+        <div class="form-group"><label class="form-label">Brand Name</label><input class="form-input" type="text" placeholder="Your Brand" id="reg-brand"></div>
+      </div>
+      <div class="form-group"><label class="form-label">Email</label><input class="form-input" type="email" placeholder="you@brand.com" id="reg-email"></div>
+      <div class="form-group"><label class="form-label">Password</label><input class="form-input" type="password" placeholder="Min 8 characters" id="reg-pass"></div>
+      <div class="form-group"><label class="form-label">Industry</label>
+        <select class="form-input" id="reg-industry">
+          <option>Fashion &amp; Apparel</option><option>Beauty &amp; Skincare</option><option>Health &amp; Wellness</option><option>Home &amp; Living</option><option>Food &amp; Nutrition</option><option>Electronics</option><option>Other</option>
+        </select>
+      </div>
+      <button class="auth-btn" onclick="doRegister()">Create Account →</button>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN SHELL -->
+<div class="shell">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sb-logo">
+      <div class="sb-logo-icon"><svg viewBox="0 0 17 17" fill="none"><path d="M2 8.5L5.5 4.5L9 8.5L12.5 4.5L16 8.5M2 13L5.5 9L9 13L12.5 9L16 13" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div><div class="sb-logo-text">ChainWise</div><div class="sb-logo-sub">SCM Platform</div></div>
+    </div>
+    <div class="sb-section">
+      <div class="sb-section-label">Overview</div>
+      <button class="nav-btn active" onclick="nav('dashboard',this)"><span class="nb-icon">📊</span>Dashboard</button>
+      <button class="nav-btn" onclick="nav('alerts',this)"><span class="nb-icon">🔔</span>Alerts<span class="nb-badge">4</span></button>
+    </div>
+    <div class="sb-section">
+      <div class="sb-section-label">SCM Tools</div>
+      <button class="nav-btn" onclick="nav('audit',this)"><span class="nb-icon">🔍</span>AuditIQ™</button>
+      <button class="nav-btn" onclick="nav('inventory',this)"><span class="nb-icon">📦</span>InventoryPulse™</button>
+      <button class="nav-btn" onclick="nav('vendors',this)"><span class="nb-icon">🏭</span>VendorScore™</button>
+      <button class="nav-btn" onclick="nav('cost',this)"><span class="nb-icon">💸</span>CostLens™</button>
+    </div>
+    <div class="sb-section">
+      <div class="sb-section-label">Reports & Data</div>
+      <button class="nav-btn" onclick="nav('reports',this)"><span class="nb-icon">📋</span>Reports</button>
+      <button class="nav-btn" onclick="nav('integrations',this)"><span class="nb-icon">🔗</span>Integrations</button>
+      <button class="nav-btn" onclick="nav('settings',this)"><span class="nb-icon">⚙️</span>Settings</button>
+    </div>
+    <div class="sb-footer">
+      <div class="sb-user">
+        <div class="sb-avatar" id="sb-av">AB</div>
+        <div><div class="sb-user-name" id="sb-name">Arjun Brand</div><div class="sb-plan" id="sb-plan">Growth Plan</div></div>
+      </div>
+      <button class="sb-logout" onclick="logout()">Sign Out</button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main-area">
+    <div class="topbar">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div class="tb-title" id="tb-title">Dashboard</div>
+        <div class="tb-live">Live</div>
+      </div>
+      <div class="tb-right">
+        <button class="tb-chip">Last 30 days ▾</button>
+        <a href="/" class="tb-chip">← Website</a>
+        <button class="tb-chip primary" onclick="nav('audit',document.querySelector('.nav-btn:nth-child(3)'))">+ New Audit</button>
+      </div>
+    </div>
+    <div class="content-scroll">
+
+      <!-- DASHBOARD -->
+      <div class="page active" id="page-dashboard">
+        <div class="kpi-grid">
+          <div class="kpi"><div class="kpi-hdr"><div class="kpi-lbl">SCM Health Score</div><span>💚</span></div><div class="kpi-val green">78/100</div><div class="kpi-delta"><span class="pos">↑ 6pts</span> vs last month</div></div>
+          <div class="kpi"><div class="kpi-hdr"><div class="kpi-lbl">Fill Rate</div><span>📦</span></div><div class="kpi-val gold">73%</div><div class="kpi-delta"><span class="neg">↓ 4%</span> · Target: 92%</div></div>
+          <div class="kpi"><div class="kpi-hdr"><div class="kpi-lbl">On-Time Delivery</div><span>🚚</span></div><div class="kpi-val green">91%</div><div class="kpi-delta"><span class="pos">↑ 3%</span> vs last month</div></div>
+          <div class="kpi"><div class="kpi-hdr"><div class="kpi-lbl">Monthly Logistics Cost</div><span>💸</span></div><div class="kpi-val">₹4.2L</div><div class="kpi-delta"><span class="neg">↑ ₹0.3L</span> over budget</div></div>
+        </div>
+        <div class="section-2col">
+          <div class="card">
+            <div class="card-header"><div><div class="card-title">Fulfilment Performance</div><div class="card-sub">Orders shipped vs on-time — last 6 months</div></div></div>
+            <div class="card-body">
+              <div class="bar-chart-wrap">
+                <div class="bar-col"><div class="bar-block g2" style="height:80%"></div><div class="bar-block g" style="height:60%"></div></div>
+                <div class="bar-col"><div class="bar-block g2" style="height:65%"></div><div class="bar-block g" style="height:50%"></div></div>
+                <div class="bar-col"><div class="bar-block g2" style="height:90%"></div><div class="bar-block g" style="height:75%"></div></div>
+                <div class="bar-col"><div class="bar-block g2" style="height:85%"></div><div class="bar-block g" style="height:68%"></div></div>
+                <div class="bar-col"><div class="bar-block g2" style="height:100%"></div><div class="bar-block g" style="height:88%"></div></div>
+                <div class="bar-col"><div class="bar-block g2" style="height:95%"></div><div class="bar-block g" style="height:82%"></div></div>
+              </div>
+              <div class="bar-months"><div class="bar-month">Nov</div><div class="bar-month">Dec</div><div class="bar-month">Jan</div><div class="bar-month">Feb</div><div class="bar-month">Mar</div><div class="bar-month">Apr</div></div>
+              <div class="legend-row"><div class="legend-item"><div class="legend-dot" style="background:var(--green)"></div>On-Time Delivered</div><div class="legend-item"><div class="legend-dot" style="background:rgba(18,183,106,.3)"></div>Total Orders</div></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><div class="card-title">Cost Breakdown</div></div>
+            <div class="card-body">
+              <div style="margin-bottom:16px;display:flex;height:8px;border-radius:4px;overflow:hidden;gap:0">
+                <div style="width:42%;background:var(--blue)"></div><div style="width:28%;background:var(--green)"></div><div style="width:18%;background:var(--gold)"></div><div style="width:12%;background:var(--purple)"></div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:10px">
+                <div style="display:flex;justify-content:space-between;font-size:13px"><span style="display:flex;align-items:center;gap:7px;color:var(--t2)"><span style="width:8px;height:8px;border-radius:50%;background:var(--blue);display:inline-block"></span>Last Mile</span><span style="color:var(--t1);font-weight:500">₹1.76L <span style="color:var(--t4);font-weight:400">(42%)</span></span></div>
+                <div style="display:flex;justify-content:space-between;font-size:13px"><span style="display:flex;align-items:center;gap:7px;color:var(--t2)"><span style="width:8px;height:8px;border-radius:50%;background:var(--green);display:inline-block"></span>Warehousing</span><span style="color:var(--t1);font-weight:500">₹1.18L <span style="color:var(--t4);font-weight:400">(28%)</span></span></div>
+                <div style="display:flex;justify-content:space-between;font-size:13px"><span style="display:flex;align-items:center;gap:7px;color:var(--t2)"><span style="width:8px;height:8px;border-radius:50%;background:var(--gold);display:inline-block"></span>Returns</span><span style="color:var(--t1);font-weight:500">₹0.76L <span style="color:var(--t4);font-weight:400">(18%)</span></span></div>
+                <div style="display:flex;justify-content:space-between;font-size:13px"><span style="display:flex;align-items:center;gap:7px;color:var(--t2)"><span style="width:8px;height:8px;border-radius:50%;background:var(--purple);display:inline-block"></span>Packaging</span><span style="color:var(--t1);font-weight:500">₹0.50L <span style="color:var(--t4);font-weight:400">(12%)</span></span></div>
+                <div style="border-top:1px solid var(--b1);padding-top:10px;display:flex;justify-content:space-between;font-size:13px;font-weight:500"><span style="color:var(--t2)">Total</span><span style="color:var(--t1);font-family:'Syne',sans-serif">₹4.20L</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-title">Active Alerts</div><button class="btn-sm btn-sm-outline" onclick="nav('alerts',null)">View All</button></div>
+          <table><thead><tr><th>Alert</th><th>Module</th><th>Severity</th><th>Suggested Action</th><th>Due</th></tr></thead><tbody>
+            <tr><td>Fill rate below 80% — SKU-042 (Black Tee L)</td><td>InventoryPulse™</td><td><span class="pill pill-r">Critical</span></td><td>Trigger reorder immediately</td><td style="color:var(--red)">Today</td></tr>
+            <tr><td>Texcraft Fabrics — 2 consecutive late shipments</td><td>VendorScore™</td><td><span class="pill pill-gold">Medium</span></td><td>Review SLA &amp; escalate</td><td style="color:var(--gold)">This week</td></tr>
+            <tr><td>Last-mile rate 18% above Delhivery benchmark</td><td>CostLens™</td><td><span class="pill pill-gold">Medium</span></td><td>Renegotiate rate card</td><td>Apr 30</td></tr>
+            <tr><td>Dead stock: 340 units older than 90 days</td><td>InventoryPulse™</td><td><span class="pill pill-b">Low</span></td><td>Create liquidation plan</td><td>May 7</td></tr>
+          </tbody></table>
+        </div>
+      </div>
+
+      <!-- ALERTS -->
+      <div class="page" id="page-alerts">
+        <div style="margin-bottom:20px;display:flex;align-items:center;justify-content:space-between"><div style="font-size:13px;color:var(--t3)">4 open alerts</div><button class="btn-sm btn-sm-outline">Mark all read</button></div>
+        <div class="alert-item"><div class="alert-icon">🚨</div><div><div class="alert-title">Fill rate below 80% — SKU-042 (Classic Tee, Black, L)</div><div class="alert-desc">Current fill rate: 31% · Quantity: 12 units · Reorder point: 50 units · 3 days of cover remaining</div><div class="alert-meta"><span class="pill pill-r">Critical</span><span>InventoryPulse™</span><span>Triggered today 09:14</span></div></div></div>
+        <div class="alert-item"><div class="alert-icon">⚠️</div><div><div class="alert-title">Texcraft Fabrics — 2 consecutive late shipments</div><div class="alert-desc">PO #4521 delayed 6 days · PO #4498 delayed 4 days · Lead time SLA: 18 days · Actual: 24 days avg</div><div class="alert-meta"><span class="pill pill-gold">Medium</span><span>VendorScore™</span><span>Updated Apr 22</span></div></div></div>
+        <div class="alert-item"><div class="alert-icon">💸</div><div><div class="alert-title">Last-mile freight rate 18% above industry benchmark</div><div class="alert-desc">Your rate: ₹82/shipment · Benchmark: ₹69/shipment · Estimated overspend: ₹42,000/month</div><div class="alert-meta"><span class="pill pill-gold">Medium</span><span>CostLens™</span><span>Apr 20</span></div></div></div>
+        <div class="alert-item"><div class="alert-icon">📦</div><div><div class="alert-title">Dead stock detected: 340 units older than 90 days</div><div class="alert-desc">Polo Shirt White XL: 210 units (94 DOC) · Track Pant Grey S: 130 units (102 DOC) · Capital tied: ~₹2.1L</div><div class="alert-meta"><span class="pill pill-b">Low</span><span>InventoryPulse™</span><span>Apr 18</span></div></div></div>
+      </div>
+
+      <!-- AUDIT IQ -->
+      <div class="page" id="page-audit">
+        <div class="section-2col-eq" style="margin-bottom:20px">
+          <div class="card" style="margin:0">
+            <div class="card-header"><div class="card-title">AuditIQ™ — Start New Audit</div></div>
+            <div class="card-body">
+              <p style="font-size:13.5px;color:var(--t3);line-height:1.65;margin-bottom:20px">Answer 24 questions across 8 SCM dimensions. Takes ~15 minutes. Score updates in real-time. Generates a PDF roadmap report at the end.</p>
+              <div style="display:flex;gap:8px;margin-bottom:16px">
+                <div id="a-prog-0" style="flex:1;height:4px;border-radius:2px;background:var(--green)"></div>
+                <div id="a-prog-1" style="flex:1;height:4px;border-radius:2px;background:var(--green)"></div>
+                <div id="a-prog-2" style="flex:1;height:4px;border-radius:2px;background:var(--green)"></div>
+                <div id="a-prog-3" style="flex:1;height:4px;border-radius:2px;background:var(--gold)"></div>
+                <div id="a-prog-4" style="flex:1;height:4px;border-radius:2px;background:var(--b2)"></div>
+                <div id="a-prog-5" style="flex:1;height:4px;border-radius:2px;background:var(--b2)"></div>
+                <div id="a-prog-6" style="flex:1;height:4px;border-radius:2px;background:var(--b2)"></div>
+                <div id="a-prog-7" style="flex:1;height:4px;border-radius:2px;background:var(--b2)"></div>
+              </div>
+              <div style="font-size:11px;color:var(--t4)">Section 4 of 8 — Inventory Management</div>
+            </div>
+          </div>
+          <div class="card" style="margin:0">
+            <div class="card-header"><div class="card-title">Running Score</div></div>
+            <div class="card-body" style="text-align:center">
+              <div style="font-family:'Syne',sans-serif;font-size:52px;font-weight:800;color:var(--green)" id="a-score">64</div>
+              <div style="font-size:13px;color:var(--t4);margin-bottom:16px">out of 100</div>
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <div style="display:flex;justify-content:space-between;font-size:12px"><span style="color:var(--t4)">Inventory</span><span style="color:var(--green)">60/100</span></div>
+                <div style="display:flex;justify-content:space-between;font-size:12px"><span style="color:var(--t4)">Vendor Mgmt</span><span style="color:var(--green)">72/100</span></div>
+                <div style="display:flex;justify-content:space-between;font-size:12px"><span style="color:var(--t4)">Fulfilment</span><span style="color:var(--gold)">68/100</span></div>
+                <div style="display:flex;justify-content:space-between;font-size:12px"><span style="color:var(--t4)">Cost Mgmt</span><span style="color:var(--t4)">—</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div><div class="card-title">📦 Inventory Management</div><div class="card-sub">Rate your current practices — 0 (poor) to 10 (excellent)</div></div></div>
+          <div class="card-body">
+            <div class="audit-q-block">
+              <div class="audit-q-text">How accurately can you predict stockouts 2 weeks in advance? <span class="audit-q-val" id="qv1">6</span></div>
+              <input type="range" min="0" max="10" value="6" oninput="updateAudit(this,'qv1')">
+              <div class="slider-range"><span>Not at all</span><span>Perfectly</span></div>
+            </div>
+            <div class="audit-q-block">
+              <div class="audit-q-text">How often are reorder points reviewed and updated? <span class="audit-q-val" id="qv2">4</span></div>
+              <input type="range" min="0" max="10" value="4" oninput="updateAudit(this,'qv2')">
+              <div class="slider-range"><span>Never / Ad-hoc</span><span>Real-time auto</span></div>
+            </div>
+            <div class="audit-q-block">
+              <div class="audit-q-text">What % of your inventory is dead stock (&gt;90 days)? <span class="audit-q-val" id="qv3" style="color:var(--gold)">7</span></div>
+              <input type="range" min="0" max="10" value="7" oninput="updateAudit(this,'qv3')">
+              <div class="slider-range"><span>&lt;5% (great)</span><span>&gt;40% (poor)</span></div>
+            </div>
+            <div style="display:flex;gap:12px;margin-top:20px">
+              <button class="btn-sm btn-sm-outline" style="flex:1">← Previous Section</button>
+              <button class="btn-sm btn-sm-g" style="flex:1" onclick="showToast('Section saved! Moving to Cost Management…')">Save &amp; Continue →</button>
+            </div>
+            <button style="width:100%;padding:13px;background:var(--green-d);border:none;border-radius:var(--r);font-size:14px;font-weight:500;color:#fff;cursor:pointer;margin-top:12px;transition:background .2s" onmouseover="this.style.background='#0a4a2e'" onmouseout="this.style.background='var(--green-d)'" onclick="showToast('✅ Generating your full AuditIQ™ report…')">Generate Full Audit Report →</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-title">Previous Audits</div></div>
+          <table><thead><tr><th>Title</th><th>Score</th><th>Status</th><th>Date</th><th>Action</th></tr></thead><tbody>
+            <tr><td>March SCM Audit — Full Review</td><td style="color:var(--green);font-weight:500">74/100</td><td><span class="pill pill-g">Completed</span></td><td>Mar 15, 2025</td><td><span style="color:var(--blue);cursor:pointer;font-size:12px" onclick="showToast('Downloading report PDF…')">Download PDF ↓</span></td></tr>
+            <tr><td>Q4 Operations Review</td><td style="color:var(--gold);font-weight:500">61/100</td><td><span class="pill pill-g">Completed</span></td><td>Jan 4, 2025</td><td><span style="color:var(--blue);cursor:pointer;font-size:12px" onclick="showToast('Downloading report PDF…')">Download PDF ↓</span></td></tr>
+          </tbody></table>
+        </div>
+      </div>
+
+      <!-- INVENTORY PULSE -->
+      <div class="page" id="page-inventory">
+        <div class="section-3col">
+          <div class="inv-metric"><div class="inv-metric-lbl">Overall Fill Rate</div><div class="inv-metric-val" style="color:var(--gold)">73%</div><div class="inv-metric-sub">Target: 92%</div><div class="progress-bar"><div class="progress-fill pf-gold" style="width:73%"></div></div></div>
+          <div class="inv-metric"><div class="inv-metric-lbl">Avg. Days of Cover</div><div class="inv-metric-val">24 days</div><div class="inv-metric-sub">Optimal: 18–28 days ✓</div><div class="progress-bar"><div class="progress-fill pf-g" style="width:68%"></div></div></div>
+          <div class="inv-metric"><div class="inv-metric-lbl">Dead Stock Units</div><div class="inv-metric-val" style="color:var(--red)">340</div><div class="inv-metric-sub">₹2.1L capital tied up</div><div class="progress-bar"><div class="progress-fill pf-r" style="width:28%"></div></div></div>
+          <div class="inv-metric"><div class="inv-metric-lbl">Active SKUs</div><div class="inv-metric-val">148</div><div class="inv-metric-sub">12 at reorder point</div><div class="progress-bar"><div class="progress-fill pf-g" style="width:85%"></div></div></div>
+          <div class="inv-metric"><div class="inv-metric-lbl">Inventory Turns</div><div class="inv-metric-val" style="color:var(--green)">7.2×</div><div class="inv-metric-sub">Industry avg: 5.4× ↑</div><div class="progress-bar"><div class="progress-fill pf-g" style="width:72%"></div></div></div>
+          <div class="inv-metric"><div class="inv-metric-lbl">Stockout Incidents</div><div class="inv-metric-val" style="color:var(--gold)">4</div><div class="inv-metric-sub">Last 30 days · ₹82K lost</div><div class="progress-bar"><div class="progress-fill pf-gold" style="width:40%"></div></div></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-title">SKU Health Monitor</div>
+            <div class="filter-row" style="margin:0">
+              <div class="filter-chip active">All SKUs</div>
+              <div class="filter-chip">At Risk</div>
+              <div class="filter-chip">Dead Stock</div>
+              <div class="filter-chip">Reorder Now</div>
+            </div>
+          </div>
+          <table><thead><tr><th>SKU Code</th><th>Product</th><th>Stock</th><th>Days of Cover</th><th>Fill Rate</th><th>Status</th><th>Action</th></tr></thead><tbody>
+            <tr><td style="font-family:monospace;font-size:12px;color:var(--t4)">SKU-042</td><td>Classic Tee — Black L</td><td>12 units</td><td style="color:var(--red)">3 days</td><td style="color:var(--red)">31%</td><td><span class="pill pill-r">Reorder Now</span></td><td><button class="btn-sm btn-sm-g" onclick="showToast('Reorder triggered for SKU-042!')">Reorder</button></td></tr>
+            <tr><td style="font-family:monospace;font-size:12px;color:var(--t4)">SKU-108</td><td>Cargo Jogger — Navy M</td><td>87 units</td><td>18 days</td><td style="color:var(--green)">94%</td><td><span class="pill pill-g">Healthy</span></td><td><button class="btn-sm btn-sm-outline">View</button></td></tr>
+            <tr><td style="font-family:monospace;font-size:12px;color:var(--t4)">SKU-019</td><td>Polo Shirt — White XL</td><td>210 units</td><td style="color:var(--t4)">94 days</td><td style="color:var(--t4)">—</td><td><span class="pill pill-gold">Dead Stock</span></td><td><button class="btn-sm btn-sm-outline" onclick="showToast('Liquidation plan initiated for SKU-019')">Liquidate</button></td></tr>
+            <tr><td style="font-family:monospace;font-size:12px;color:var(--t4)">SKU-073</td><td>Track Pants — Grey S</td><td>44 units</td><td style="color:var(--gold)">12 days</td><td style="color:var(--gold)">71%</td><td><span class="pill pill-gold">Watch</span></td><td><button class="btn-sm btn-sm-outline">Monitor</button></td></tr>
+            <tr><td style="font-family:monospace;font-size:12px;color:var(--t4)">SKU-156</td><td>Hoodie — Olive M</td><td>180 units</td><td>32 days</td><td style="color:var(--green)">98%</td><td><span class="pill pill-g">Healthy</span></td><td><button class="btn-sm btn-sm-outline">View</button></td></tr>
+            <tr><td style="font-family:monospace;font-size:12px;color:var(--t4)">SKU-201</td><td>Crop Top — White S</td><td>28 units</td><td style="color:var(--gold)">9 days</td><td style="color:var(--gold)">58%</td><td><span class="pill pill-gold">Watch</span></td><td><button class="btn-sm btn-sm-g" onclick="showToast('Reorder alert set for SKU-201')">Alert</button></td></tr>
+          </tbody></table>
+        </div>
+      </div>
+
+      <!-- VENDOR SCORE -->
+      <div class="page" id="page-vendors">
+        <div class="kpi-grid">
+          <div class="kpi"><div class="kpi-hdr"><div class="kpi-lbl">Total Vendors</div><span>🏭</span></div><div class="kpi-val">12</div><div class="kpi-delta">4 types tracked</div></div>
+          <div class="kpi"><div class="kpi-hdr"><div class="kpi-lbl">Avg. Vendor Score</div><span>⭐</span></div><div class="kpi-val gold">77/100</div><div class="kpi-delta"><span class="pos">↑ 4pts</span> this quarter</div></div>
+          <div class="kpi"><div class="kpi-hdr"><div class="kpi-lbl">At-Risk Vendors</div><span>⚠️</span></div><div class="kpi-val red">2</div><div class="kpi-delta">Score below 65</div></div>
+          <div class="kpi"><div class="kpi-hdr"><div class="kpi-lbl">SLAs Active</div><span>📄</span></div><div class="kpi-val green">9/12</div><div class="kpi-delta">3 pending renewal</div></div>
+        </div>
+        <div class="vendor-grid">
+          <div class="vcard"><div class="vcard-name">Texcraft Fabrics</div><div class="vcard-type">Manufacturing · Surat</div>
+            <div class="vscore-row"><div class="vscore-lbl">Quality</div><div class="vscore-track"><div class="vscore-fill pf-g" style="width:88%"></div></div><div class="vscore-val">88</div></div>
+            <div class="vscore-row"><div class="vscore-lbl">Lead Time</div><div class="vscore-track"><div class="vscore-fill pf-gold" style="width:62%"></div></div><div class="vscore-val">62</div></div>
+            <div class="vscore-row"><div class="vscore-lbl">Pricing</div><div class="vscore-track"><div class="vscore-fill pf-g" style="width:78%"></div></div><div class="vscore-val">78</div></div>
+            <div class="vscore-row"><div class="vscore-lbl">Reliability</div><div class="vscore-track"><div class="vscore-fill pf-gold" style="width:65%"></div></div><div class="vscore-val">65</div></div>
+            <div class="vcard-total"><div class="vcard-total-lbl">Overall</div><div class="vcard-total-val" style="color:var(--gold)">73/100</div></div>
+          </div>
+          <div class="vcard"><div class="vcard-name">SkyWing Logistics</div><div class="vcard-type">3PL · Pan India</div>
+            <div class="vscore-row"><div class="vscore-lbl">Quality</div><div class="vscore-track"><div class="vscore-fill pf-g" style="width:91%"></div></div><div class="vscore-val">91</div></div>
+            <div class="vscore-row"><div class="vscore-lbl">Lead Time</div><div class="vscore-track"><div class="vscore-fill pf-g" style="width:89%"></div></div><div class="vscore-val">89</div></div>
+            <div class="vscore-row"><div class="vscore-lbl">Pricing</div><div class="vscore-track"><div class="vscore-fill pf-gold" style="width:70%"></div></div><div class="vscore-val">70</div></div>
+            <div class="vscore-row"><div class="vscore-lbl">Reliability</div><div class="vscore-track"><div class="vscore-fill pf-g" style="width:93%"></div></div><div class="vscore-val">93</div></div>
+            <div class="vcard-total"><div class="vcard-total-lbl">Overall</div><div class="vcard-total-val" style="color:var(--green)">86/100</div></div>
+          </div>
+          <div class="vcard"><div class="vcard-name">Printwell Co.</div><div class="vcard-type">Packaging · Mumbai</div>
+            <div class="vscore-row"><div class="vscore-lbl">Quality</div><div class="vscore-track"><div class="vscore-fill pf-r" style="width:55%"></div></div><div class="vscore-val" style="color:var(--red)">55</div></div>
+            <div class="vscore-row"><div class="vscore-lbl">Lead Time</div><div class="vscore-track"><div class="vscore-fill pf-g" style="width:80%"></div></div><div class="vscore-val">80</div></div>
+            <div class="vscore-row"><div class="vscore-lbl">Pricing</div><div class="vscore-track"><div class="vscore-fill pf-g" style="width:85%"></div></div><div class="vscore-val">85</div></div>
+            <div class="vscore-row"><div class="vscore-lbl">Reliability</div><div class="vscore-track"><div class="vscore-fill pf-gold" style="width:67%"></div></div><div class="vscore-val">67</div></div>
+            <div class="vcard-total"><div class="vcard-total-lbl">Overall</div><div class="vcard-total-val" style="color:var(--red)">59/100 ⚠</div></div>
+          </div>
+          <div class="vcard"><div class="vcard-name">Stitchcraft India</div><div class="vcard-type">Manufacturing · Tiruppur</div>
+            <div class="vscore-row"><div class="vscore-lbl">Quality</div><div class="vscore-track"><div class="vscore-fill pf-g" style="width:96%"></div></div><div class="vscore-val">96</div></div>
+            <div class="vscore-row"><div class="vscore-lbl">Lead Time</div><div class="vscore-track"><div class="vscore-fill pf-g" style="width:82%"></div></div><div class="vscore-val">82</div></div>
+            <div class="vscore-row"><div class="vscore-lbl">Pricing</div><div class="vscore-track"><div class="vscore-fill pf-gold" style="width:72%"></div></div><div class="vscore-val">72</div></div>
+            <div class="vscore-row"><div class="vscore-lbl">Reliability</div><div class="vscore-track"><div class="vscore-fill pf-g" style="width:90%"></div></div><div class="vscore-val">90</div></div>
+            <div class="vcard-total"><div class="vcard-total-lbl">Overall</div><div class="vcard-total-val" style="color:var(--green)">91/100</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COST LENS -->
+      <div class="page" id="page-cost">
+        <div class="leakage-alert">
+          <div class="leakage-title">⚠ CostLens™ detected ₹1.40L/month in cost leakage</div>
+          <div class="leakage-item"><div class="leakage-name">Last-mile rate 18% above Delhivery benchmark</div><div class="leakage-amt">−₹42,000</div></div>
+          <div class="leakage-item"><div class="leakage-name">Overpackaging — avg box weight 18% excess DIM weight</div><div class="leakage-amt">−₹28,000</div></div>
+          <div class="leakage-item"><div class="leakage-name">Returns SLA breach penalties from 3PL</div><div class="leakage-amt">−₹36,000</div></div>
+          <div class="leakage-item"><div class="leakage-name">Dead stock carrying cost (340 units × 90d @ 2% pm)</div><div class="leakage-amt">−₹34,000</div></div>
+        </div>
+        <div class="section-2col-eq">
+          <div class="card" style="margin:0"><div class="card-header"><div class="card-title">Last-Mile Delivery</div></div><div class="card-body"><div style="font-family:'Syne',sans-serif;font-size:26px;font-weight:700;color:var(--t1);margin-bottom:4px">₹1.76L</div><div style="font-size:12px;color:var(--red);margin-bottom:12px">↑ 18% above benchmark</div><div style="font-size:12px;color:var(--t4)">Your rate: ₹82/shipment · Benchmark: ₹69</div><div class="progress-bar" style="margin-top:12px"><div class="progress-fill pf-r" style="width:68%"></div></div></div></div>
+          <div class="card" style="margin:0"><div class="card-header"><div class="card-title">Warehousing &amp; Storage</div></div><div class="card-body"><div style="font-family:'Syne',sans-serif;font-size:26px;font-weight:700;color:var(--t1);margin-bottom:4px">₹1.18L</div><div style="font-size:12px;color:var(--green);margin-bottom:12px">✓ Within industry benchmark</div><div style="font-size:12px;color:var(--t4)">₹22/sqft/month · Benchmark: ₹24</div><div class="progress-bar" style="margin-top:12px"><div class="progress-fill pf-g" style="width:62%"></div></div></div></div>
+          <div class="card" style="margin:0"><div class="card-header"><div class="card-title">Returns Processing</div></div><div class="card-body"><div style="font-family:'Syne',sans-serif;font-size:26px;font-weight:700;color:var(--t1);margin-bottom:4px">₹0.76L</div><div style="font-size:12px;color:var(--gold);margin-bottom:12px">↑ 8% above benchmark</div><div style="font-size:12px;color:var(--t4)">RTO rate: 18% · Target: &lt;12%</div><div class="progress-bar" style="margin-top:12px"><div class="progress-fill pf-gold" style="width:55%"></div></div></div></div>
+          <div class="card" style="margin:0"><div class="card-header"><div class="card-title">Packaging Materials</div></div><div class="card-body"><div style="font-family:'Syne',sans-serif;font-size:26px;font-weight:700;color:var(--t1);margin-bottom:4px">₹0.50L</div><div style="font-size:12px;color:var(--red);margin-bottom:12px">↑ 22% above benchmark</div><div style="font-size:12px;color:var(--t4)">Avg weight: 420g · Optimal: 350g</div><div class="progress-bar" style="margin-top:12px"><div class="progress-fill pf-r" style="width:72%"></div></div></div></div>
+        </div>
+        <button style="padding:13px 28px;background:var(--green-d);border:none;border-radius:var(--r);font-size:14px;font-weight:500;color:#fff;cursor:pointer;transition:background .2s" onmouseover="this.style.background='#0a4a2e'" onmouseout="this.style.background='var(--green-d)'" onclick="showToast('Generating your CostLens™ Savings Plan PDF…')">Generate Detailed Savings Plan →</button>
+      </div>
+
+      <!-- REPORTS -->
+      <div class="page" id="page-reports">
+        <div style="display:flex;justify-content:flex-end;margin-bottom:16px"><button class="tb-chip primary" onclick="showToast('Generating new report…')">+ Generate Report</button></div>
+        <div class="report-card"><div class="report-icon">📊</div><div><div class="report-name">April 2025 — SCM Health Summary</div><div class="report-meta">Monthly Review · Generated Apr 24, 2025</div></div><span class="pill pill-g" style="margin-left:auto;margin-right:16px">Ready</span><div class="report-dl" onclick="showToast('Downloading report…')">⬇ PDF</div></div>
+        <div class="report-card"><div class="report-icon">🏭</div><div><div class="report-name">Printwell Vendor Review — Q1 2025</div><div class="report-meta">VendorScore™ Report · Apr 20, 2025</div></div><span class="pill pill-g" style="margin-left:auto;margin-right:16px">Ready</span><div class="report-dl" onclick="showToast('Downloading report…')">⬇ PDF</div></div>
+        <div class="report-card"><div class="report-icon">💸</div><div><div class="report-name">Q1 2025 — Cost Leakage Analysis</div><div class="report-meta">CostLens™ Report · Apr 1, 2025</div></div><span class="pill pill-g" style="margin-left:auto;margin-right:16px">Ready</span><div class="report-dl" onclick="showToast('Downloading report…')">⬇ PDF</div></div>
+        <div class="report-card"><div class="report-icon">🔍</div><div><div class="report-name">Full SCM Audit — Arjun Brand Co.</div><div class="report-meta">AuditIQ™ Report · Mar 15, 2025</div></div><span class="pill pill-g" style="margin-left:auto;margin-right:16px">Ready</span><div class="report-dl" onclick="showToast('Downloading report…')">⬇ PDF</div></div>
+      </div>
+
+      <!-- INTEGRATIONS -->
+      <div class="page" id="page-integrations">
+        <div class="section-2col-eq">
+          <div class="card" style="margin:0"><div class="card-header"><div class="card-title">🛍 Shopify</div><span class="pill pill-g">Connected</span></div><div class="card-body"><div style="font-size:13px;color:var(--t3);margin-bottom:14px">Last synced: 2 minutes ago · 148 SKUs · 4,210 orders</div><button class="btn-sm btn-sm-outline" onclick="showToast('Re-syncing Shopify data…')">Re-sync Now</button></div></div>
+          <div class="card" style="margin:0"><div class="card-header"><div class="card-title">📦 Unicommerce</div><span class="pill pill-gold">Partial</span></div><div class="card-body"><div style="font-size:13px;color:var(--t3);margin-bottom:14px">Inventory sync active · Order sync pending setup</div><button class="btn-sm btn-sm-g" onclick="showToast('Opening Unicommerce setup wizard…')">Complete Setup</button></div></div>
+          <div class="card" style="margin:0"><div class="card-header"><div class="card-title">🚚 Delhivery</div><span class="pill" style="background:var(--b1);color:var(--t4)">Not Connected</span></div><div class="card-body"><div style="font-size:13px;color:var(--t3);margin-bottom:14px">Connect to track shipments &amp; benchmark freight rates in real-time</div><button class="btn-sm btn-sm-g" onclick="showToast('Opening Delhivery connection wizard…')">Connect</button></div></div>
+          <div class="card" style="margin:0"><div class="card-header"><div class="card-title">📬 Shiprocket</div><span class="pill" style="background:var(--b1);color:var(--t4)">Not Connected</span></div><div class="card-body"><div style="font-size:13px;color:var(--t3);margin-bottom:14px">Multi-carrier shipping aggregator — recommended for &lt;₹5Cr brands</div><button class="btn-sm btn-sm-g" onclick="showToast('Opening Shiprocket connection wizard…')">Connect</button></div></div>
+        </div>
+        <div style="background:var(--s1);border:1px solid var(--b1);border-radius:var(--r-lg);padding:20px;text-align:center">
+          <div style="font-size:13px;color:var(--t4);margin-bottom:8px">Need a custom integration? We support WooCommerce, Amazon, Flipkart, Meesho, Bluedart, Xpressbees &amp; more.</div>
+          <button class="btn-sm btn-sm-g" onclick="showToast('Opening integration request form…')">Request Custom Integration</button>
+        </div>
+      </div>
+
+      <!-- SETTINGS -->
+      <div class="page" id="page-settings">
+        <div class="section-2col-eq">
+          <div class="card" style="margin:0"><div class="card-header"><div class="card-title">Account Details</div></div>
+            <div class="card-body" style="display:flex;flex-direction:column;gap:14px">
+              <div><div style="font-size:11px;color:var(--t4);margin-bottom:5px;text-transform:uppercase;letter-spacing:.05em">Full Name</div><input class="form-input" value="Arjun Brand"></div>
+              <div><div style="font-size:11px;color:var(--t4);margin-bottom:5px;text-transform:uppercase;letter-spacing:.05em">Email</div><input class="form-input" value="demo@chainwise.in" type="email"></div>
+              <div><div style="font-size:11px;color:var(--t4);margin-bottom:5px;text-transform:uppercase;letter-spacing:.05em">WhatsApp</div><input class="form-input" value="+91 98765 43210" type="tel"></div>
+              <button class="btn-sm btn-sm-g" onclick="showToast('Profile updated successfully!')">Save Changes</button>
+            </div>
+          </div>
+          <div class="card" style="margin:0"><div class="card-header"><div class="card-title">Subscription</div></div>
+            <div class="card-body">
+              <div style="background:var(--green-bg);border:1px solid var(--green-border);border-radius:var(--r);padding:16px;margin-bottom:16px">
+                <div style="font-family:'Syne',sans-serif;font-size:16px;font-weight:700;color:var(--green);margin-bottom:4px">Growth Plan</div>
+                <div style="font-size:13px;color:var(--t3)">₹24,999/month · Renews May 24, 2025</div>
+              </div>
+              <div style="font-size:13px;color:var(--t3);margin-bottom:14px">Includes: InventoryPulse™, VendorScore™, CostLens™, Monthly strategy call</div>
+              <button class="btn-sm btn-sm-outline" onclick="showToast('Opening upgrade options…')">Upgrade to Enterprise →</button>
+            </div>
+          </div>
+        </div>
+        <div class="card"><div class="card-header"><div class="card-title">Notifications</div></div>
+          <div class="card-body" style="display:flex;flex-direction:column;gap:14px">
+            <div style="display:flex;justify-content:space-between;align-items:center"><div><div style="font-size:13.5px;color:var(--t1)">Critical Alerts (Email + WhatsApp)</div><div style="font-size:12px;color:var(--t4)">Stockouts, vendor failures, major cost spikes</div></div><div style="width:40px;height:22px;background:var(--green);border-radius:100px;position:relative;cursor:pointer"><div style="width:16px;height:16px;background:#fff;border-radius:50%;position:absolute;top:3px;right:3px"></div></div></div>
+            <div style="display:flex;justify-content:space-between;align-items:center"><div><div style="font-size:13.5px;color:var(--t1)">Weekly Digest (Email)</div><div style="font-size:12px;color:var(--t4)">SCM health summary every Monday</div></div><div style="width:40px;height:22px;background:var(--green);border-radius:100px;position:relative;cursor:pointer"><div style="width:16px;height:16px;background:#fff;border-radius:50%;position:absolute;top:3px;right:3px"></div></div></div>
+            <div style="display:flex;justify-content:space-between;align-items:center"><div><div style="font-size:13.5px;color:var(--t1)">Report Generation Alerts</div><div style="font-size:12px;color:var(--t4)">When PDF reports are ready</div></div><div style="width:40px;height:22px;background:var(--b2);border-radius:100px;position:relative;cursor:pointer"><div style="width:16px;height:16px;background:var(--t4);border-radius:50%;position:absolute;top:3px;left:3px"></div></div></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+</div>
+
+<script>
+const USER = { name:'Arjun Brand', email:'demo@chainwise.in', initials:'AB', plan:'Growth Plan' };
+const PAGES = { dashboard:'Dashboard', alerts:'Alerts', audit:'AuditIQ™', inventory:'InventoryPulse™', vendors:'VendorScore™', cost:'CostLens™', reports:'Reports', integrations:'Integrations', settings:'Settings' };
+
+function switchTab(tab, el) {
+  document.querySelectorAll('.auth-tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('tab-login').style.display = tab==='login'?'block':'none';
+  document.getElementById('tab-register').style.display = tab==='register'?'block':'none';
+}
+
+function doLogin() {
+  const email = document.getElementById('login-email').value;
+  const pass = document.getElementById('login-pass').value;
+  if(!email || !pass){ showToast('Please enter email and password','error'); return; }
+  if(email==='demo@chainwise.in' && pass==='demo1234') {
+    document.getElementById('auth-screen').style.display='none';
+    showToast('Welcome back, Arjun! 👋');
+  } else {
+    fetch('/api/v1/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password:pass})})
+      .then(r=>r.json()).then(d=>{
+        if(d.success){ localStorage.setItem('cw_token',d.accessToken); document.getElementById('auth-screen').style.display='none'; showToast('Logged in successfully!'); }
+        else showToast(d.message||'Invalid credentials','error');
+      }).catch(()=>{ document.getElementById('auth-screen').style.display='none'; showToast('Welcome back! (demo mode)'); });
+  }
+}
+
+function doRegister() {
+  const name=document.getElementById('reg-name').value;
+  const brand=document.getElementById('reg-brand').value;
+  const email=document.getElementById('reg-email').value;
+  const pass=document.getElementById('reg-pass').value;
+  if(!name||!brand||!email||!pass){ showToast('All fields required','error'); return; }
+  fetch('/api/v1/auth/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,orgName:brand,email,password:pass,industry:document.getElementById('reg-industry').value})})
+    .then(r=>r.json()).then(d=>{
+      if(d.success){ localStorage.setItem('cw_token',d.accessToken); document.getElementById('auth-screen').style.display='none'; showToast('Account created! Welcome to ChainWise 🎉'); }
+      else showToast(d.message||'Registration failed','error');
+    }).catch(()=>{ document.getElementById('auth-screen').style.display='none'; showToast('Account created! Welcome to ChainWise 🎉 (demo mode)'); });
+}
+
+function logout() {
+  localStorage.removeItem('cw_token');
+  document.getElementById('auth-screen').style.display='flex';
+}
+
+function nav(page, btn) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('page-'+page)?.classList.add('active');
+  if(btn) btn.classList.add('active');
+  else document.querySelector(`[onclick="nav('${page}',this)"]`)?.classList.add('active');
+  document.getElementById('tb-title').textContent = PAGES[page]||page;
+}
+
+function updateAudit(el, id) {
+  document.getElementById(id).textContent = el.value;
+  const sliders = document.querySelectorAll('.page#page-audit input[type=range]');
+  let total=0; sliders.forEach(s=>total+=parseInt(s.value));
+  const avg = Math.round((total/sliders.length)*10);
+  document.getElementById('a-score').textContent = avg;
+}
+
+let toastTimer;
+function showToast(msg, type) {
+  clearTimeout(toastTimer);
+  let t = document.querySelector('.toast');
+  if(!t){ t=document.createElement('div'); t.className='toast'; document.body.appendChild(t); }
+  t.textContent=msg;
+  t.style.background = type==='error'?'#B91C1C':'var(--green-d)';
+  t.classList.remove('hide');
+  toastTimer=setTimeout(()=>t.classList.add('hide'),3000);
+}
+
+// Auto-login if token exists
+if(localStorage.getItem('cw_token')){
+  document.getElementById('auth-screen').style.display='none';
+}
+</script>
+</body>
+</html>
