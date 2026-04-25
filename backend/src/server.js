@@ -21,7 +21,7 @@ app.use(cors({
 }));
 
 // Raw body for Razorpay webhooks
-app.use('/api/webhooks/razorpay', express.raw({ type: 'application/json' }));
+app.use('/api/v1/payments/webhook', express.raw({ type: 'application/json' }));
 
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true }));
