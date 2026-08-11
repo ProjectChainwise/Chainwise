@@ -75,7 +75,7 @@ router.post('/verify', auth, async (req, res) => {
 });
 
 // POST /api/v1/payments/webhook — Razorpay webhook handler
-router.post('/webhook', express.raw({ type: 'application/json' }), (req, res) => {
+router.post('/webhook', (req, res) => {
   const sig = req.headers['x-razorpay-signature'];
   const expected = crypto.createHmac('sha256', process.env.RAZORPAY_WEBHOOK_SECRET).update(req.body).digest('hex');
   if (sig !== expected) return res.status(400).send('Invalid signature');
